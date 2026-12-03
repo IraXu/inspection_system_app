@@ -5,7 +5,12 @@
     </button>
 
     <main class="about-main">
-      <svg class="app-icon" viewBox="0 0 1024 1024" role="img" aria-label="鹤梦之家应用图标">
+      <svg
+        class="app-icon"
+        viewBox="0 0 1024 1024"
+        role="img"
+        :aria-label="isEnglish ? 'GrusHome IoT app icon' : '鹤梦云视觉物联应用图标'"
+      >
         <defs>
           <linearGradient id="about-icon-bg" x1="120" y1="0" x2="904" y2="1024" gradientUnits="userSpaceOnUse">
             <stop offset="0" stop-color="#3f9dff" />
@@ -35,7 +40,7 @@
         <ellipse cx="650" cy="298" rx="20" ry="11" transform="rotate(-20 650 298)" fill="#a9d9ff" />
       </svg>
 
-      <h1 class="app-name">鹤梦之家</h1>
+      <h1 class="app-name">{{ isEnglish ? 'GrusHome IoT' : '鹤梦云视觉物联' }}</h1>
       <p class="app-slogan">让每一次巡检都更智能、更高效</p>
     </main>
 
@@ -49,6 +54,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
+import { isEnglish } from '../../utils/language'
 
 const router = useRouter()
 

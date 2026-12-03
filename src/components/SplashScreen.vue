@@ -1,5 +1,9 @@
 <template>
-  <div class="splash-screen" role="status" aria-label="鹤梦之家正在启动">
+  <div
+    class="splash-screen"
+    role="status"
+    :aria-label="isEnglish ? 'GrusHome IoT is starting' : '鹤梦云视觉物联正在启动'"
+  >
     <span class="splash-orb splash-orb--blue" aria-hidden="true"></span>
     <span class="splash-orb splash-orb--teal" aria-hidden="true"></span>
     <span class="splash-grid" aria-hidden="true"></span>
@@ -13,7 +17,7 @@
         </div>
       </div>
 
-      <h1 class="splash-title">鹤梦之家</h1>
+      <h1 class="splash-title">{{ isEnglish ? 'GrusHome IoT' : '鹤梦云视觉物联' }}</h1>
       <p class="splash-slogan">让每一次巡检都更智能、更高效</p>
     </div>
 
@@ -34,6 +38,7 @@
 
 <script setup>
 import AppLogoMark from './AppLogoMark.vue'
+import { isEnglish } from '../utils/language'
 </script>
 
 <style scoped>

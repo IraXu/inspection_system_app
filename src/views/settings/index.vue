@@ -127,6 +127,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Toast } from 'tdesign-mobile-vue'
+import { language, languageOptions, setLanguage } from '../../utils/language'
 
 const router = useRouter()
 const showLogoutDialog = ref(false)
@@ -137,24 +138,10 @@ const menuItems = ref([
   { id: 'privacy', title: '隐私政策', icon: 'pi-shield', path: '/privacy' }
 ])
 
-const LANGUAGE_STORAGE_KEY = 'app-language'
-
-const languageOptions = [
-  { value: 'system', label: '跟随系统' },
-  { value: 'zh-CN', label: '简体中文' },
-  { value: 'zh-Hant', label: '繁体中文' },
-  { value: 'en', label: 'English' }
-]
-
 const getLanguageLabel = (value) =>
   languageOptions.find((option) => option.value === value)?.label ?? ''
 
-const readStoredLanguage = () => {
-  const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
-  return languageOptions.some((option) => option.value === stored) ? stored : 'system'
-}
-
-const selectedLanguage = ref(readStoredLanguage())
+const selectedLanguage = language
 const pendingLanguage = ref(selectedLanguage.value)
 const languageSheetVisible = ref(false)
 
@@ -177,8 +164,7 @@ const confirmLanguage = () => {
   languageSheetVisible.value = false
   if (pendingLanguage.value === selectedLanguage.value) return
 
-  selectedLanguage.value = pendingLanguage.value
-  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, pendingLanguage.value)
+  setLanguage(pendingLanguage.value)
   Toast.success(
     pendingLanguage.value === 'system'
       ? '已跟随系统语言'

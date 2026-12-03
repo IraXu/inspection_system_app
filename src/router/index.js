@@ -211,7 +211,7 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  document.title = to.meta.title || '鹤梦之家APP'
+  document.title = to.meta.title || '鹤梦云视觉物联APP'
   next()
 })
 

@@ -2,7 +2,7 @@
   <div class="privacy-gate" role="dialog" aria-modal="true" aria-labelledby="privacy-gate-title">
     <div class="privacy-card">
       <h2 id="privacy-gate-title" class="privacy-card__title">
-        {{ step === 'welcome' ? '欢迎使用鹤梦之家' : '温馨提示' }}
+        {{ step === 'welcome' ? '欢迎使用鹤梦云视觉物联' : '温馨提示' }}
       </h2>
 
       <div v-if="step === 'welcome'" class="privacy-card__body">
@@ -18,7 +18,7 @@
           >《用户协议》</button>。请您务必谨慎阅读、充分理解各条款，包括但不限于：
         </p>
         <p>1、我们会根据您的具体功能需要，收集必要的用户信息（包括手机号、设备信息、位置信息等）或取得必要的授权（相机、相册、文件读写权限等）。</p>
-        <p>2、您拒绝或撤回授权同意，将导致您无法使用相应的特定功能，但不影响您使用鹤梦之家的其他功能。</p>
+        <p>2、您拒绝或撤回授权同意，将导致您无法使用相应的特定功能，但不影响您使用鹤梦云视觉物联的其他功能。</p>
         <p>3、未经您的同意，我们不会从第三方获取、共享或对外提供您的信息。</p>
         <p>
           您可以阅读完整版的<button
@@ -34,7 +34,7 @@
       </div>
 
       <div v-else class="privacy-card__body">
-        <p>您的信息仅用于为您提供服务，鹤梦之家会坚决保障您的隐私信息安全。</p>
+        <p>您的信息仅用于为您提供服务，鹤梦云视觉物联会坚决保障您的隐私信息安全。</p>
         <p>如果您仍不同意本隐私政策，很遗憾我们将无法继续为您提供服务。</p>
         <div class="privacy-doc-lines">
           <button type="button" class="privacy-doc-link" @click="openDoc('agreement')">

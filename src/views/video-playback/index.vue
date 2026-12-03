@@ -306,7 +306,7 @@
               </button>
             </div>
 
-            <p class="pb-dl-note">下载完成后自动保存到手机相册「鹤梦之家」</p>
+            <p class="pb-dl-note">下载完成后自动保存到手机相册「鹤梦云视觉物联」</p>
             <button type="button" class="pb-dl-start" @click="startDownload">开始下载</button>
           </template>
 
@@ -331,7 +331,7 @@
               </span>
               <strong>已保存到手机相册</strong>
               <p>{{ downloadName }}</p>
-              <p>{{ downloadSize }} · 相册 / 鹤梦之家 / 录像</p>
+              <p>{{ downloadSize }} · 相册 / 鹤梦云视觉物联 / 录像</p>
             </div>
             <button type="button" class="pb-dl-start" @click="closeDownload">完成</button>
           </template>
@@ -1014,15 +1014,15 @@ const downloadName = computed(() => {
   if (downloadScope.value === 'selection') {
     const keys = [...new Set(selectedRecords.value.map(segment => segment.dateKey))].sort()
     const range = keys.length === 1 ? keys[0] : `${keys[0]}_${keys[keys.length - 1]}`
-    return `鹤梦之家_${range}_${selectedRecords.value.length}段.mp4`
+    return `鹤梦云视觉物联_${range}_${selectedRecords.value.length}段.mp4`
   }
   if (!currentSegment.value) return ''
   if (downloadScope.value === 'day') {
-    return `鹤梦之家_${selectedDate.value}_全天录像.mp4`
+    return `鹤梦云视觉物联_${selectedDate.value}_全天录像.mp4`
   }
   const start = formatMinute(currentSegment.value.start).replace(':', '')
   const end = formatMinute(currentSegment.value.end).replace(':', '')
-  return `鹤梦之家_${selectedDate.value}_${start}-${end}.mp4`
+  return `鹤梦云视觉物联_${selectedDate.value}_${start}-${end}.mp4`
 })
 
 const openDownload = () => {
