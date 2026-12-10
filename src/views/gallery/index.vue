@@ -1,12 +1,12 @@
 <template>
   <div class="gallery-page" :class="{ 'is-managing': selectMode }">
     <header class="gallery-nav">
-      <button type="button" class="nav-back" aria-label="返回" @click="goBack">
+      <button type="button" class="nav-back" :aria-label="tr('返回')" @click="goBack">
         <t-icon name="chevron-left" />
       </button>
-      <h1 class="nav-title">图库管理</h1>
+      <h1 class="nav-title">{{ tr('图库管理') }}</h1>
       <button type="button" class="nav-action" @click="toggleSelectMode">
-        {{ selectMode ? '取消' : '管理' }}
+        {{ selectMode ? tr('取消') : tr('管理') }}
       </button>
     </header>
 
@@ -19,26 +19,26 @@
         :class="{ active: activeFilter === tab.value }"
         @click="activeFilter = tab.value"
       >
-        {{ tab.label }}
+        {{ tr(tab.label) }}
         <span class="tab-count">{{ tab.count }}</span>
       </button>
     </div>
 
     <p class="gallery-meta">
-      共 {{ totalCount }} 项内容 · 按拍摄时间自动归档
+      {{ tf('共 {n} 项内容 · 按拍摄时间自动归档', { n: totalCount }) }}
     </p>
 
     <div class="gallery-body">
       <div v-if="!groups.length" class="gallery-empty">
         <t-icon name="image" size="46px" />
-        <p>{{ activeFilter === 'video' ? '暂无可回放的视频' : activeFilter === 'photo' ? '暂无拍摄的照片' : '图库还没有内容' }}</p>
-        <span>在设备实时画面中录制或拍照后，会出现在这里</span>
+        <p>{{ activeFilter === 'video' ? tr('暂无可回放的视频') : activeFilter === 'photo' ? tr('暂无拍摄的照片') : tr('图库还没有内容') }}</p>
+        <span>{{ tr('在设备实时画面中录制或拍照后，会出现在这里') }}</span>
       </div>
 
       <section v-for="group in groups" :key="group.key" class="gallery-group">
         <div class="group-head">
           <h3>{{ group.label }}</h3>
-          <span>{{ group.items.length }} 项</span>
+          <span>{{ tf('{n} 项', { n: group.items.length }) }}</span>
         </div>
 
         <div class="media-grid">
@@ -74,7 +74,7 @@
           <span class="select-all-check" :class="{ checked: allSelected }">
             <t-icon v-if="allSelected" name="check" />
           </span>
-          全选
+          {{ tr('全选') }}
         </button>
         <button
           type="button"
@@ -82,7 +82,7 @@
           :disabled="!selectedIds.length"
           @click="removeSelected"
         >
-          删除{{ selectedIds.length ? ` (${selectedIds.length})` : '' }}
+          {{ selectedIds.length ? tf('删除 ({n})', { n: selectedIds.length }) : tr('删除') }}
         </button>
       </div>
     </transition>
@@ -90,10 +90,10 @@
     <transition name="viewer">
       <div v-if="activeItem" class="media-viewer" @click.self="closeViewer">
         <div class="viewer-topbar">
-          <button type="button" class="viewer-icon-btn" aria-label="关闭" @click="closeViewer">
+          <button type="button" class="viewer-icon-btn" :aria-label="tr('关闭')" @click="closeViewer">
             <t-icon name="close" size="20px" />
           </button>
-          <span class="viewer-chip">{{ activeItem.type === 'video' ? '视频' : '照片' }}</span>
+          <span class="viewer-chip">{{ activeItem.type === 'video' ? tr('视频') : tr('照片') }}</span>
         </div>
 
         <div class="viewer-stage">
@@ -104,14 +104,14 @@
               v-if="!isPlaying"
               type="button"
               class="viewer-play"
-              aria-label="播放"
+              :aria-label="tr('播放')"
               @click.stop="togglePlay"
             >
               <t-icon name="play-circle-filled" size="56px" />
             </button>
 
             <div class="viewer-controls">
-              <button type="button" class="control-toggle" aria-label="播放或暂停" @click.stop="togglePlay">
+              <button type="button" class="control-toggle" :aria-label="tr('播放或暂停')" @click.stop="togglePlay">
                 <t-icon :name="isPlaying ? 'pause-circle-filled' : 'play-circle-filled'" size="20px" />
               </button>
               <span class="control-time">{{ formatDuration(elapsedSeconds) }}</span>
@@ -125,21 +125,21 @@
 
         <div class="viewer-panel">
           <div class="viewer-meta">
-            <h3>{{ activeItem.deviceName }}</h3>
+            <h3>{{ tr(activeItem.deviceName) }}</h3>
             <p>
               {{ formatFullTime(activeItem.createdAt) }}
-              <template v-if="activeItem.type === 'video'"> · 时长 {{ formatDuration(activeItem.duration) }}</template>
+              <template v-if="activeItem.type === 'video'"> · {{ tf('时长 {time}', { time: formatDuration(activeItem.duration) }) }}</template>
             </p>
           </div>
 
           <div class="viewer-actions">
             <button type="button" class="viewer-action is-primary" @click="saveToPhone">
               <t-icon name="download" size="18px" />
-              保存到手机
+              {{ tr('保存到手机') }}
             </button>
             <button type="button" class="viewer-action is-danger" @click="removeActive">
               <t-icon name="delete" size="18px" />
-              删除
+              {{ tr('删除') }}
             </button>
           </div>
         </div>
@@ -152,8 +152,8 @@
           <h3>{{ confirmState.title }}</h3>
           <p>{{ confirmState.content }}</p>
           <div class="confirm-actions">
-            <button type="button" class="confirm-cancel" @click="closeConfirm">取消</button>
-            <button type="button" class="confirm-delete" @click="confirmDelete">删除</button>
+            <button type="button" class="confirm-cancel" @click="closeConfirm">{{ tr('取消') }}</button>
+            <button type="button" class="confirm-delete" @click="confirmDelete">{{ tr('删除') }}</button>
           </div>
         </div>
       </div>
@@ -166,6 +166,7 @@ import { ref, computed, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Toast } from 'tdesign-mobile-vue'
 import { useGalleryStore } from '../../stores/gallery'
+import { tr, tf } from '../../utils/i18n'
 
 const router = useRouter()
 const galleryStore = useGalleryStore()
@@ -212,11 +213,15 @@ const dayLabel = (timestamp) => {
   const target = startOfDay(timestamp)
   const diff = Math.round((today - target) / (24 * 60 * 60 * 1000))
 
-  if (diff === 0) return '今天'
-  if (diff === 1) return '昨天'
+  if (diff === 0) return tr('今天')
+  if (diff === 1) return tr('昨天')
 
   const date = new Date(timestamp)
-  return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`
+  return tf('{y}年{m}月{d}日', {
+    y: date.getFullYear(),
+    m: date.getMonth() + 1,
+    d: date.getDate()
+  })
 }
 
 const groups = computed(() => {
@@ -291,8 +296,8 @@ const removeSelected = () => {
 
   confirmState.value = {
     visible: true,
-    title: '删除内容',
-    content: `确认删除选中的 ${selectedIds.value.length} 项内容？删除后无法恢复。`,
+    title: tr('删除内容'),
+    content: tf('确认删除选中的 {n} 项内容？删除后无法恢复。', { n: selectedIds.value.length }),
     ids: [...selectedIds.value],
     mode: 'selected'
   }
@@ -314,8 +319,8 @@ const removeActive = () => {
 
   confirmState.value = {
     visible: true,
-    title: '删除内容',
-    content: '确认删除该项内容？删除后无法恢复。',
+    title: tr('删除内容'),
+    content: tr('确认删除该项内容？删除后无法恢复。'),
     ids: [activeItem.value.id],
     mode: 'active'
   }
@@ -339,7 +344,7 @@ const confirmDelete = () => {
   }
 
   confirmState.value.visible = false
-  Toast.success('已删除')
+  Toast.success(tr('已删除'))
 }
 
 const stopPlayback = () => {
@@ -376,7 +381,7 @@ const togglePlay = () => {
 
 const saveToPhone = () => {
   if (!activeItem.value) return
-  Toast.success('已保存到手机相册')
+  Toast.success(tr('已保存到手机相册'))
 }
 
 onUnmounted(() => {

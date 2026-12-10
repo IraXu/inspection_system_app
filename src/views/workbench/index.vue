@@ -10,10 +10,10 @@
       <div class="hero-content">
         <div class="hero-top">
           <div class="hero-copy">
-            <h1 class="hero-title">工作台</h1>
+            <h1 class="hero-title">{{ tr('工作台') }}</h1>
             <div class="hero-enterprise">
               <span class="hero-enterprise-bar" aria-hidden="true"></span>
-              <span class="hero-enterprise-name">{{ currentEnterprise.name }}</span>
+              <span class="hero-enterprise-name">{{ tr(currentEnterprise.name) }}</span>
             </div>
           </div>
 
@@ -32,15 +32,15 @@
 
         <div class="hero-metrics">
           <div class="hero-metric-card">
-            <span class="hero-metric-label">设备总数</span>
+            <span class="hero-metric-label">{{ tr('设备总数') }}</span>
             <span class="hero-metric-value">{{ deviceStats.total }}</span>
           </div>
           <div class="hero-metric-card">
-            <span class="hero-metric-label">在线设备</span>
+            <span class="hero-metric-label">{{ tr('在线设备') }}</span>
             <span class="hero-metric-value">{{ deviceStats.online }}</span>
           </div>
           <div class="hero-metric-card">
-            <span class="hero-metric-label">在线率</span>
+            <span class="hero-metric-label">{{ tr('在线率') }}</span>
             <span class="hero-metric-value" :class="onlineRateTone">{{ onlineRateText }}</span>
           </div>
         </div>
@@ -66,7 +66,7 @@
           <div class="inspection-notice-main">
             <div class="inspection-notice-badge">
               <t-icon :name="index === 0 ? 'notification' : 'time-filled'" />
-              <span>{{ index === 0 ? '任务' : `待处理 ${notice.count}` }}</span>
+              <span>{{ index === 0 ? tr('任务') : tf('待处理 {n}', { n: notice.count }) }}</span>
             </div>
 
             <div class="inspection-notice-content">
@@ -88,7 +88,7 @@
               class="inspection-notice-entry"
               @click.stop="openInspectionTask"
             >
-              去执行
+              {{ tr('去执行') }}
               <t-icon name="chevron-right" />
             </button>
           </div>
@@ -98,7 +98,7 @@
             type="button"
             class="inspection-notice-close"
             @click.stop="dismissInspectionNotice"
-            aria-label="关闭任务通知"
+            :aria-label="tr('关闭任务通知')"
           >
             <t-icon name="close" />
           </button>
@@ -116,8 +116,8 @@
           </svg>
         </span>
         <span class="manage-entry-copy">
-          <span class="manage-entry-title">巡检管理</span>
-          <span class="manage-entry-desc">计划配置 · 任务维护</span>
+          <span class="manage-entry-title">{{ tr('巡检管理') }}</span>
+          <span class="manage-entry-desc">{{ tr('计划配置 · 任务维护') }}</span>
         </span>
         <span class="manage-entry-action" aria-hidden="true">
           <t-icon name="chevron-right" size="15" />
@@ -128,12 +128,12 @@
     <section class="app-section workbench-section">
       <div class="section-head">
         <div class="section-head-main">
-          <h2 class="section-title">待我处理</h2>
-          <span class="section-count-pill">{{ pendingTotal }} 项</span>
+          <h2 class="section-title">{{ tr('待我处理') }}</h2>
+          <span class="section-count-pill">{{ tf('{n} 项', { n: pendingTotal }) }}</span>
         </div>
-        <button type="button" class="section-link" @click="goTodoPage">查看待办</button>
+        <button type="button" class="section-link" @click="goTodoPage">{{ tr('查看待办') }}</button>
       </div>
-      <p class="section-note">当前工作企业统计</p>
+      <p class="section-note">{{ tr('当前工作企业统计') }}</p>
 
       <div class="task-grid">
         <button
@@ -164,7 +164,7 @@
             </svg>
             <span class="task-icon-badge"><t-icon :name="item.icon" /></span>
           </span>
-          <span class="task-label">{{ item.label }}</span>
+          <span class="task-label">{{ tr(item.label) }}</span>
           <span class="task-value">{{ item.value }}</span>
         </button>
       </div>
@@ -172,10 +172,10 @@
 
     <section class="app-section workbench-section workbench-section--alerts">
       <div class="section-head">
-        <h2 class="section-title">设备告警</h2>
-        <button type="button" class="section-link" @click="openNotifications">查看消息</button>
+        <h2 class="section-title">{{ tr('设备告警') }}</h2>
+        <button type="button" class="section-link" @click="openNotifications">{{ tr('查看消息') }}</button>
       </div>
-      <p class="section-note">实时关注现场异常、设备离线与智能识别结果</p>
+      <p class="section-note">{{ tr('实时关注现场异常、设备离线与智能识别结果') }}</p>
 
       <div class="alerts-card" @click="openNotifications">
         <div class="alerts-stream">
@@ -187,23 +187,23 @@
             >
               <span class="alert-row-dot"></span>
               <div class="alert-row-copy">
-                <span class="alert-row-title">{{ notification.title }}</span>
-                <span class="alert-row-meta">{{ notification.category }} · {{ notification.time }}</span>
+                <span class="alert-row-title">{{ tr(notification.title) }}</span>
+                <span class="alert-row-meta">{{ tr(notification.category) }} · {{ formatNotificationTime(notification.time) }}</span>
               </div>
             </div>
           </div>
         </div>
 
         <div class="alerts-foot">
-          <span>未读告警 {{ unreadNotificationCount }} 条 · 告警流持续更新</span>
+          <span>{{ tf('未读告警 {n} 条 · 告警流持续更新', { n: unreadNotificationCount }) }}</span>
         </div>
       </div>
     </section>
 
     <MaintenanceSheet
       v-model:visible="maintenanceVisible"
-      title="巡检管理"
-      subtitle="选择需要维护的类型"
+      :title="tr('巡检管理')"
+      :subtitle="tr('选择需要维护的类型')"
       :items="maintenanceEntries"
       @select="handleMaintenanceSelect"
     />
@@ -217,6 +217,7 @@ import { useTodoStore } from '../../stores/todo'
 import { useNotificationStore } from '../../stores/notifications'
 import { useInspectionStore } from '../../stores/inspection'
 import MaintenanceSheet from '../../components/MaintenanceSheet.vue'
+import { tr, tf } from '../../utils/i18n'
 
 const router = useRouter()
 const todoStore = useTodoStore()
@@ -228,16 +229,22 @@ const maintenanceVisible = ref(false)
 const maintenanceEntries = computed(() => [
   {
     key: 'plans',
-    title: '巡检计划',
-    desc: `共 ${inspectionStore.plans.length} 个计划 · ${inspectionStore.inProgressPlanCount} 个进行中`,
+    title: tr('巡检计划'),
+    desc: tf('共 {n} 个计划 · {m} 个进行中', {
+      n: inspectionStore.plans.length,
+      m: inspectionStore.inProgressPlanCount
+    }),
     icon: 'task',
     tone: 'indigo',
     route: '/inspection/plans'
   },
   {
     key: 'tasks',
-    title: '巡检任务',
-    desc: `共 ${inspectionStore.tasks.length} 条任务 · ${inspectionStore.pendingTaskCount} 条待执行`,
+    title: tr('巡检任务'),
+    desc: tf('共 {n} 条任务 · {m} 条待执行', {
+      n: inspectionStore.tasks.length,
+      m: inspectionStore.pendingTaskCount
+    }),
     icon: 'task-time',
     tone: 'mint',
     route: '/inspection/tasks'
@@ -329,8 +336,8 @@ const unreadNotificationCount = computed(() => notificationStore.unreadCount)
 
 const notificationLabel = computed(() =>
   unreadNotificationCount.value
-    ? `消息通知，${unreadNotificationCount.value} 条未读`
-    : '消息通知'
+    ? tf('消息通知，{n} 条未读', { n: unreadNotificationCount.value })
+    : tr('消息通知')
 )
 
 const rollingNotifications = computed(() => {
@@ -338,10 +345,21 @@ const rollingNotifications = computed(() => {
   return [...base, ...base, ...base]
 })
 
+// 数据中的展示时间可能带“今天/昨天”前缀，仅翻译相对日期词，保留具体时间
+const formatNotificationTime = (time) => {
+  if (typeof time !== 'string') return time
+  const [prefix, ...rest] = time.split(' ')
+  if (!rest.length) return tr(time)
+  return `${tr(prefix)} ${rest.join(' ')}`
+}
+
 const visibleInspectionNotices = computed(() => {
   return inspectionTaskQueue.value.slice(0, 3).map((item) => ({
     ...item,
-    text: `您有 ${item.area} 的 ${item.count} 个巡检任务待执行`
+    text: tf('您有 {area} 的 {count} 个巡检任务待执行', {
+      area: tr(item.area),
+      count: item.count
+    })
   }))
 })
 

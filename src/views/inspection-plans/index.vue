@@ -8,34 +8,34 @@
 
       <div class="hero-inner">
         <div class="hero-nav">
-          <button type="button" class="hero-back" aria-label="返回" @click="goBack">
+          <button type="button" class="hero-back" :aria-label="tr('返回')" @click="goBack">
             <t-icon name="chevron-left" size="20" />
           </button>
-          <span class="hero-nav-label">巡检管理</span>
+          <span class="hero-nav-label">{{ tr('巡检管理') }}</span>
         </div>
 
         <div class="hero-top">
           <div class="hero-copy">
-            <h1 class="hero-title">巡检计划</h1>
+            <h1 class="hero-title">{{ tr('巡检计划') }}</h1>
             <div class="hero-meta">
               <span class="hero-subtitle">
-                共 {{ plans.length }} 个计划 · {{ store.inProgressPlanCount }} 个进行中
+                {{ tf('共 {n} 个计划 · {m} 个进行中', { n: plans.length, m: store.inProgressPlanCount }) }}
               </span>
               <button type="button" class="legend-link" @click="legendVisible = true">
                 <t-icon name="help-circle" size="14" />
-                <span>说明</span>
+                <span>{{ tr('说明') }}</span>
               </button>
             </div>
           </div>
           <button type="button" class="hero-add" @click="openCreate">
             <t-icon name="add" size="18" />
-            <span>新增</span>
+            <span>{{ tr('新增') }}</span>
           </button>
         </div>
 
         <label class="search-box">
           <t-icon name="search" size="18" class="search-icon" />
-          <input v-model="keyword" type="text" placeholder="搜索计划名称" />
+          <input v-model="keyword" type="text" :placeholder="tr('搜索计划名称')" />
           <button v-if="keyword" type="button" class="search-clear" @click="keyword = ''">
             <t-icon name="close" size="14" />
           </button>
@@ -50,7 +50,7 @@
             :class="{ 'is-active': activeStatus === tab.value }"
             @click="activeStatus = tab.value"
           >
-            <span>{{ tab.label }}</span>
+            <span>{{ tr(tab.label) }}</span>
             <b>{{ tab.count }}</b>
           </button>
         </div>
@@ -62,43 +62,43 @@
         <article v-for="plan in filteredPlans" :key="plan.id" class="plan-card app-card">
           <div class="plan-card-head">
             <div class="plan-card-copy">
-              <h2 class="plan-name">{{ plan.name }}</h2>
-              <p class="plan-sub">{{ plan.creator }} 创建 · 更新于 {{ plan.updatedAt }}</p>
+              <h2 class="plan-name">{{ tr(plan.name) }}</h2>
+              <p class="plan-sub">{{ tf('{creator} 创建 · 更新于 {time}', { creator: tr(plan.creator), time: plan.updatedAt }) }}</p>
             </div>
             <span class="status-pill" :class="`status-pill--${planStatusMap[plan.status]?.tone}`">
-              {{ planStatusMap[plan.status]?.label }}
+              {{ tr(planStatusMap[plan.status]?.label) }}
             </span>
           </div>
 
           <div class="plan-chips">
-            <span class="plan-chip">{{ planModeLabel[plan.inspectionMode] }}</span>
-            <span class="plan-chip plan-chip--soft">{{ formatPlanCycle(plan) }}</span>
-            <span v-if="formatCycleDays(plan)" class="plan-chip plan-chip--soft">
-              {{ formatCycleDays(plan) }}
+            <span class="plan-chip">{{ tr(planModeLabel[plan.inspectionMode]) }}</span>
+            <span class="plan-chip plan-chip--soft">{{ planCycleText(plan) }}</span>
+            <span v-if="planCycleDaysText(plan)" class="plan-chip plan-chip--soft">
+              {{ planCycleDaysText(plan) }}
             </span>
           </div>
 
           <div class="plan-meta">
             <div class="meta-cell">
-              <span class="meta-label">{{ plan.cycleMode === 'once' ? '执行时间' : '计划周期' }}</span>
-              <span class="meta-value">{{ formatPlanPeriod(plan) }}</span>
+              <span class="meta-label">{{ plan.cycleMode === 'once' ? tr('执行时间') : tr('计划周期') }}</span>
+              <span class="meta-value">{{ planPeriodText(plan) }}</span>
             </div>
             <div class="meta-cell">
-              <span class="meta-label">执行时限</span>
-              <span class="meta-value">{{ plan.duration || '—' }}</span>
+              <span class="meta-label">{{ tr('执行时限') }}</span>
+              <span class="meta-value">{{ tr(plan.duration || '—') }}</span>
             </div>
             <div class="meta-cell meta-cell--wide">
-              <span class="meta-label">巡检门店</span>
-              <span class="meta-value">{{ formatPlanStores(plan) }}</span>
+              <span class="meta-label">{{ tr('巡检门店') }}</span>
+              <span class="meta-value">{{ planStoresText(plan) }}</span>
             </div>
           </div>
 
           <div class="plan-actions">
-            <button type="button" class="card-action" @click="openDetail(plan)">详情</button>
-            <button type="button" class="card-action card-action--primary" @click="openEdit(plan)">编辑</button>
+            <button type="button" class="card-action" @click="openDetail(plan)">{{ tr('详情') }}</button>
+            <button type="button" class="card-action card-action--primary" @click="openEdit(plan)">{{ tr('编辑') }}</button>
             <button type="button" class="card-action card-action--danger" @click="askDelete(plan)">
               <t-icon name="delete" size="15" />
-              删除
+              {{ tr('删除') }}
             </button>
           </div>
         </article>
@@ -106,9 +106,9 @@
 
       <div v-else class="plan-empty app-card">
         <div class="empty-icon"><t-icon name="task" size="26" /></div>
-        <p class="empty-title">没有匹配的巡检计划</p>
-        <p class="empty-note">可调整筛选条件，或新增一个巡检计划</p>
-        <button type="button" class="empty-add" @click="openCreate">新增计划</button>
+        <p class="empty-title">{{ tr('没有匹配的巡检计划') }}</p>
+        <p class="empty-note">{{ tr('可调整筛选条件，或新增一个巡检计划') }}</p>
+        <button type="button" class="empty-add" @click="openCreate">{{ tr('新增计划') }}</button>
       </div>
     </section>
 
@@ -117,7 +117,7 @@
         <div class="detail-sheet">
           <span class="sheet-handle"></span>
           <div class="sheet-head">
-            <h3 class="sheet-title">巡检计划详情</h3>
+            <h3 class="sheet-title">{{ tr('巡检计划详情') }}</h3>
             <button type="button" class="sheet-close" @click="detailVisible = false">
               <t-icon name="close" size="18" />
             </button>
@@ -126,64 +126,64 @@
           <div v-if="detailPlan" class="detail-body">
             <div class="detail-hero">
               <div class="detail-title-row">
-                <h4 class="detail-name">{{ detailPlan.name }}</h4>
+                <h4 class="detail-name">{{ tr(detailPlan.name) }}</h4>
                 <span class="status-pill" :class="`status-pill--${planStatusMap[detailPlan.status]?.tone}`">
-                  {{ planStatusMap[detailPlan.status]?.label }}
+                  {{ tr(planStatusMap[detailPlan.status]?.label) }}
                 </span>
               </div>
               <div class="plan-chips">
-                <span class="plan-chip">{{ planModeLabel[detailPlan.inspectionMode] }}</span>
-                <span class="plan-chip plan-chip--soft">{{ formatPlanCycle(detailPlan) }}</span>
-                <span v-if="formatCycleDays(detailPlan)" class="plan-chip plan-chip--soft">
-                  {{ formatCycleDays(detailPlan) }}
+                <span class="plan-chip">{{ tr(planModeLabel[detailPlan.inspectionMode]) }}</span>
+                <span class="plan-chip plan-chip--soft">{{ planCycleText(detailPlan) }}</span>
+                <span v-if="planCycleDaysText(detailPlan)" class="plan-chip plan-chip--soft">
+                  {{ planCycleDaysText(detailPlan) }}
                 </span>
               </div>
             </div>
 
             <div class="detail-rows">
               <div class="detail-row">
-                <span>任务生成时间</span>
+                <span>{{ tr('任务生成时间') }}</span>
                 <strong>{{ detailPlan.executionTime || '—' }}</strong>
               </div>
               <div class="detail-row">
-                <span>计划周期</span>
-                <strong>{{ formatPlanPeriod(detailPlan) }}</strong>
+                <span>{{ tr('计划周期') }}</span>
+                <strong>{{ planPeriodText(detailPlan) }}</strong>
               </div>
               <div class="detail-row">
-                <span>执行时限</span>
-                <strong>{{ detailPlan.duration || '—' }}</strong>
+                <span>{{ tr('执行时限') }}</span>
+                <strong>{{ tr(detailPlan.duration || '—') }}</strong>
               </div>
               <div class="detail-row">
-                <span>问题指派人</span>
-                <strong>{{ detailPlan.assigneeNames?.join('、') || '—' }}</strong>
+                <span>{{ tr('问题指派人') }}</span>
+                <strong>{{ namesText(detailPlan.assigneeNames) }}</strong>
               </div>
               <div class="detail-row">
-                <span>问题审核人</span>
-                <strong>{{ detailPlan.reviewerNames?.join('、') || '—' }}</strong>
+                <span>{{ tr('问题审核人') }}</span>
+                <strong>{{ namesText(detailPlan.reviewerNames) }}</strong>
               </div>
               <div class="detail-row">
-                <span>计划说明</span>
-                <strong class="detail-desc">{{ detailPlan.description || '—' }}</strong>
+                <span>{{ tr('计划说明') }}</span>
+                <strong class="detail-desc">{{ tr(detailPlan.description || '—') }}</strong>
               </div>
             </div>
 
             <div class="detail-block">
-              <span class="detail-label">巡检门店配置</span>
+              <span class="detail-label">{{ tr('巡检门店配置') }}</span>
               <div
                 v-for="row in detailPlan.storesPersonnelTemplates"
                 :key="row.key"
                 class="store-config-card"
               >
-                <div class="store-config-name">{{ row.storeName }}</div>
-                <div class="store-config-line">巡检人：{{ row.personnelNames.join('、') }}</div>
-                <div class="store-config-line">巡检模板：{{ row.templateName }}</div>
+                <div class="store-config-name">{{ tr(row.storeName) }}</div>
+                <div class="store-config-line">{{ tf('巡检人：{names}', { names: joinNames(row.personnelNames) }) }}</div>
+                <div class="store-config-line">{{ tf('巡检模板：{name}', { name: tr(row.templateName) }) }}</div>
               </div>
             </div>
           </div>
 
           <div class="sheet-actions">
-            <button type="button" class="sheet-btn sheet-btn--ghost" @click="detailVisible = false">关闭</button>
-            <button type="button" class="sheet-btn sheet-btn--primary" @click="editFromDetail">编辑计划</button>
+            <button type="button" class="sheet-btn sheet-btn--ghost" @click="detailVisible = false">{{ tr('关闭') }}</button>
+            <button type="button" class="sheet-btn sheet-btn--primary" @click="editFromDetail">{{ tr('编辑计划') }}</button>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@
         <div class="legend-sheet">
           <span class="sheet-handle"></span>
           <div class="sheet-head">
-            <h3 class="sheet-title">计划状态说明</h3>
+            <h3 class="sheet-title">{{ tr('计划状态说明') }}</h3>
             <button type="button" class="sheet-close" @click="legendVisible = false">
               <t-icon name="close" size="18" />
             </button>
@@ -202,13 +202,13 @@
           <div class="legend-list">
             <div v-for="item in planStatusDescriptions" :key="item.key" class="legend-item">
               <span class="status-pill" :class="`status-pill--${planStatusMap[item.key]?.tone}`">
-                {{ item.label }}
+                {{ tr(item.label) }}
               </span>
-              <p class="legend-desc">{{ item.desc }}</p>
+              <p class="legend-desc">{{ tr(item.desc) }}</p>
             </div>
           </div>
           <div class="sheet-actions">
-            <button type="button" class="sheet-btn sheet-btn--primary" @click="legendVisible = false">知道了</button>
+            <button type="button" class="sheet-btn sheet-btn--primary" @click="legendVisible = false">{{ tr('知道了') }}</button>
           </div>
         </div>
       </div>
@@ -216,9 +216,9 @@
 
     <AppConfirm
       v-model:visible="deleteVisible"
-      title="删除该巡检计划？"
+      :title="tr('删除该巡检计划？')"
       :content="deleteContent"
-      confirm-text="继续"
+      :confirm-text="tr('继续')"
       danger
       @confirm="confirmDelete"
     />
@@ -234,11 +234,9 @@ import {
   planStatusMap,
   planStatusDescriptions,
   planModeLabel,
-  formatPlanCycle,
-  formatCycleDays,
-  formatPlanPeriod,
-  formatPlanStores
+  planCycleLabel
 } from '../../data/inspection'
+import { tr, tf } from '../../utils/i18n'
 import AppConfirm from '../../components/AppConfirm.vue'
 
 const router = useRouter()
@@ -248,6 +246,33 @@ const activeStatus = ref('all')
 const keyword = ref('')
 
 const plans = computed(() => store.plans)
+
+// 展示用文案格式化：让周期、日期区间、门店与人名等拼接结果可被翻译
+const weekDayKeys = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日']
+
+const joinNames = (names) => (names || []).map((name) => tr(name)).join(tr('、'))
+
+const namesText = (names) => joinNames(names) || '—'
+
+const planCycleText = (plan) =>
+  plan.cycleMode === 'once'
+    ? tr('单次任务')
+    : tf('循环 · {label}', { label: tr(planCycleLabel[plan.cycleType] || '每日') })
+
+const planCycleDaysText = (plan) => {
+  if (plan.cycleMode !== 'cycle' || !plan.cycleDays?.length) return ''
+  if (plan.cycleType === 'weekly') return plan.cycleDays.map((day) => tr(weekDayKeys[day])).join(tr('、'))
+  if (plan.cycleType === 'monthly') return plan.cycleDays.map((day) => tf('{n}号', { n: day })).join(tr('、'))
+  return ''
+}
+
+const planPeriodText = (plan) =>
+  plan.cycleMode === 'once'
+    ? plan.executionTime || '—'
+    : tf('{from} 至 {to}', { from: plan.validFrom || '—', to: plan.validUntil || '—' })
+
+const planStoresText = (plan) =>
+  (plan.storesPersonnelTemplates || []).map((row) => tr(row.storeName)).join(tr('、')) || '—'
 
 const statusTabs = computed(() => [
   { value: 'all', label: '全部', count: plans.value.length },
@@ -277,9 +302,11 @@ const deleteTarget = ref(null)
 const deleteContent = computed(() => {
   const plan = deleteTarget.value
   if (!plan) return ''
-  if (plan.status === 'not_started') return '该计划尚未开始，删除后配置将被移除。'
-  if (plan.status === 'in_progress') return '该计划正在执行中，已执行的巡检任务将永久保留，仅待执行任务会被清理。'
-  return '该计划已结束，删除后配置将被移除，历史任务数据永久保留。'
+  if (plan.status === 'not_started') return tr('该计划尚未开始，删除后配置将被移除。')
+  if (plan.status === 'in_progress') {
+    return tr('该计划正在执行中，已执行的巡检任务将永久保留，仅待执行任务会被清理。')
+  }
+  return tr('该计划已结束，删除后配置将被移除，历史任务数据永久保留。')
 })
 
 const goBack = () => {
@@ -318,7 +345,7 @@ const confirmDelete = () => {
     detailPlan.value = null
   }
   deleteTarget.value = null
-  Toast.success('巡检计划已删除')
+  Toast.success(tr('巡检计划已删除'))
 }
 
 onDeactivated(() => {

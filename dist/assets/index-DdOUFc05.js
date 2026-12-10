@@ -1,1 +1,0 @@
-import{L as a}from"./LegalPage-V7A0ScRc.js";import{H as s,j as t,V as e,a4 as o,a3 as n}from"./index-DIVaxSha.js";const u={__name:"index",setup(r){return(c,d)=>(s(),t(a,{title:"增值服务协议",lead:e(n),sections:e(o)},null,8,["lead","sections"]))}};export{u as default};

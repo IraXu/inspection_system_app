@@ -32,7 +32,7 @@
         @keydown.space.prevent="onSelect(item.value)"
       >
         <TabbarIcon :name="item.icon" :size="24" />
-        <span class="lg-seg__label">{{ item.label }}</span>
+        <span class="lg-seg__label">{{ tr(item.label) }}</span>
       </button>
     </div>
 
@@ -140,6 +140,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import TabbarIcon from './TabbarIcon.vue'
+import { tr } from '../utils/i18n'
 
 defineProps({
   wide: { type: Boolean, default: false }

@@ -108,6 +108,7 @@ import PrivacyConsentDialog from './components/PrivacyConsentDialog.vue'
 import SplashScreen from './components/SplashScreen.vue'
 import { grantPrivacyConsent, privacyConsentGranted, revokePrivacyConsent } from './utils/privacy-consent'
 import { initThirdPartySdks } from './utils/sdk'
+import { installDomTranslator } from './utils/dom-i18n'
 
 const route = useRoute()
 
@@ -141,6 +142,8 @@ watch(() => route.name, () => {
 })
 
 onMounted(() => {
+  installDomTranslator()
+
   const saved = window.localStorage.getItem('prototype-preview-enabled')
   if (saved !== null) {
     previewEnabled.value = saved === 'true'

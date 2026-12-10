@@ -1,22 +1,22 @@
 <template>
   <div class="notifications-page app-page app-page--navbar">
-    <t-navbar title="设备消息" left-arrow class="page-navbar" @left-click="goBack">
+    <t-navbar :title="tr('设备消息')" left-arrow class="page-navbar" @left-click="goBack">
       <template #right>
         <button type="button" class="navbar-action" @click="toggleManage">
-          {{ manageMode ? '完成' : '管理' }}
+          {{ manageMode ? tr('完成') : tr('管理') }}
         </button>
       </template>
     </t-navbar>
 
     <div class="list-head">
       <div class="list-head-copy">
-        <div class="list-head-date">告警消息</div>
+        <div class="list-head-date">{{ tr('告警消息') }}</div>
         <div class="list-head-note">
-          共 {{ filteredNotifications.length }} 条告警 · 全部 {{ notifications.length }} 条
+          {{ tf('共 {n} 条告警 · 全部 {m} 条', { n: filteredNotifications.length, m: notifications.length }) }}
         </div>
       </div>
       <button type="button" class="filter-entry" @click="filterVisible = true">
-        筛选
+        {{ tr('筛选') }}
         <span v-if="activeFilterCount" class="filter-entry-badge">{{ activeFilterCount }}</span>
       </button>
     </div>
@@ -26,11 +26,11 @@
         <t-icon name="calendar" />
       </span>
       <span class="date-trigger-copy">
-        <span class="date-trigger-label">告警日期</span>
+        <span class="date-trigger-label">{{ tr('告警日期') }}</span>
         <strong class="date-trigger-value">{{ selectedDateLabel }}</strong>
       </span>
       <span class="date-trigger-action">
-        选择日期
+        {{ tr('选择日期') }}
         <t-icon name="chevron-right" />
       </span>
     </button>
@@ -43,9 +43,9 @@
         {{ eventLabel(filters.eventType) }} ×
       </span>
       <span v-if="filters.keyword" class="active-filter" @click="filters.keyword = ''">
-        设备/License：{{ filters.keyword }} ×
+        {{ tr('设备/License') }}：{{ filters.keyword }} ×
       </span>
-      <button type="button" class="active-filter-clear" @click="resetFilters">清除筛选</button>
+      <button type="button" class="active-filter-clear" @click="resetFilters">{{ tr('清除筛选') }}</button>
     </div>
 
     <div class="message-list">
@@ -76,14 +76,14 @@
 
         <div class="message-body">
           <div class="message-type">{{ eventLabel(item.eventType) }}</div>
-          <div class="message-device">{{ item.deviceName }}</div>
+          <div class="message-device">{{ tr(item.deviceName) }}</div>
           <div class="message-time">
             <t-icon name="time" />
-            {{ item.time }}
+            {{ displayTime(item.time) }}
           </div>
           <div class="message-org">
             <t-icon name="location" />
-            {{ item.orgPath }}
+            {{ tr(item.orgPath) }}
           </div>
         </div>
 
@@ -96,23 +96,23 @@
         <div class="message-empty-icon">
           <t-icon name="notification" />
         </div>
-        <div class="message-empty-title">{{ selectedDateLabel }}暂无告警消息</div>
-        <div class="message-empty-note">可切换其他日期或调整筛选条件</div>
+        <div class="message-empty-title">{{ tf('{date}暂无告警消息', { date: selectedDateLabel }) }}</div>
+        <div class="message-empty-note">{{ tr('可切换其他日期或调整筛选条件') }}</div>
       </div>
     </div>
 
     <div v-if="manageMode" class="manage-bar">
       <button type="button" class="manage-select" @click="toggleSelectAll">
-        {{ allSelected ? '取消全选' : '全选' }}
+        {{ allSelected ? tr('取消全选') : tr('全选') }}
       </button>
-      <span class="manage-count">已选 {{ selectedIds.length }} 条</span>
+      <span class="manage-count">{{ tf('已选 {n} 条', { n: selectedIds.length }) }}</span>
       <button
         type="button"
         class="manage-delete"
         :disabled="!selectedIds.length"
         @click="deleteDialogVisible = true"
       >
-        删除
+        {{ tr('删除') }}
       </button>
     </div>
 
@@ -120,8 +120,8 @@
       <div class="filter-sheet">
         <div class="sheet-head">
           <div>
-            <div class="sheet-title">筛选告警</div>
-            <div class="sheet-subtitle">按所属区域、事件类型、设备与 License 组合筛选</div>
+            <div class="sheet-title">{{ tr('筛选告警') }}</div>
+            <div class="sheet-subtitle">{{ tr('按所属区域、事件类型、设备与 License 组合筛选') }}</div>
           </div>
           <button type="button" class="sheet-close" @click="filterVisible = false">
             <t-icon name="close" />
@@ -131,7 +131,7 @@
         <div class="filter-body">
           <div class="filter-group">
             <div class="filter-group-head">
-              <span>所属区域</span>
+              <span>{{ tr('所属区域') }}</span>
             </div>
 
             <button type="button" class="filter-select" @click="openRegionPicker">
@@ -140,13 +140,13 @@
               </span>
               <span class="filter-select-copy">
                 <strong class="filter-select-value" :class="{ 'is-placeholder': !filters.region }">
-                  {{ filters.region ? regionFilterLabel : '全部区域' }}
+                  {{ filters.region ? regionFilterLabel : tr('全部区域') }}
                 </strong>
                 <span class="filter-select-hint">
                   {{
                     filters.region
-                      ? `${regionFilterCount} 条告警`
-                      : `共 ${dateAlertCount} 条告警 · 可按区域 / 门店选择`
+                      ? tf('{n} 条告警', { n: regionFilterCount })
+                      : tf('共 {n} 条告警 · 可按区域 / 门店选择', { n: dateAlertCount })
                   }}
                 </span>
               </span>
@@ -156,7 +156,7 @@
 
           <div class="filter-group">
             <div class="filter-group-head">
-              <span>事件类型</span>
+              <span>{{ tr('事件类型') }}</span>
             </div>
             <div class="filter-chips">
               <button
@@ -165,7 +165,7 @@
                 :class="{ 'is-active': !filters.eventType }"
                 @click="filters.eventType = ''"
               >
-                <span>全部</span>
+                <span>{{ tr('全部') }}</span>
                 <em>{{ dateAlertCount }}</em>
               </button>
               <button
@@ -176,7 +176,7 @@
                 :class="{ 'is-active': filters.eventType === type.value }"
                 @click="filters.eventType = type.value"
               >
-                <span>{{ type.label }}</span>
+                <span>{{ tr(type.label) }}</span>
                 <em>{{ type.count }}</em>
               </button>
             </div>
@@ -184,20 +184,20 @@
 
           <div class="filter-group">
             <div class="filter-group-head">
-              <span>设备名称 / License</span>
+              <span>{{ tr('设备名称 / License') }}</span>
             </div>
             <div class="filter-field">
               <t-icon name="search" class="filter-field-icon" />
               <input
                 v-model="filters.keyword"
                 class="filter-input"
-                placeholder="搜索设备名称或 License"
+                :placeholder="tr('搜索设备名称或 License')"
               />
               <button
                 v-if="filters.keyword"
                 type="button"
                 class="filter-field-clear"
-                aria-label="清空搜索"
+                :aria-label="tr('清空搜索')"
                 @click="filters.keyword = ''"
               >
                 <t-icon name="close-circle-filled" />
@@ -207,9 +207,9 @@
         </div>
 
         <div class="filter-footer">
-          <button type="button" class="filter-btn filter-btn--ghost" @click="resetFilters">重置</button>
+          <button type="button" class="filter-btn filter-btn--ghost" @click="resetFilters">{{ tr('重置') }}</button>
           <button type="button" class="filter-btn filter-btn--primary" @click="filterVisible = false">
-            查看 {{ filteredNotifications.length }} 条结果
+            {{ tf('查看 {n} 条结果', { n: filteredNotifications.length }) }}
           </button>
         </div>
       </div>
@@ -230,16 +230,16 @@
           <button
             type="button"
             class="picker-grabber"
-            aria-label="关闭区域选择"
+            :aria-label="tr('关闭区域选择')"
             @pointerdown.stop.prevent="onRegionDragStart"
           ></button>
-          <h3>选择所属区域</h3>
+          <h3>{{ tr('选择所属区域') }}</h3>
         </div>
 
         <div class="region-summary">
-          <span class="region-summary-label">当前选择</span>
+          <span class="region-summary-label">{{ tr('当前选择') }}</span>
           <strong class="region-summary-value">{{ pendingRegionLabel }}</strong>
-          <span class="region-summary-count">{{ pendingRegionCount }} 条</span>
+          <span class="region-summary-count">{{ tf('{n} 条', { n: pendingRegionCount }) }}</span>
         </div>
 
         <div class="region-body">
@@ -253,10 +253,10 @@
               <t-icon name="app" />
             </span>
             <span class="region-all-copy">
-              <span class="region-all-title">全部区域</span>
-              <span class="region-all-hint">不限区域与门店</span>
+              <span class="region-all-title">{{ tr('全部区域') }}</span>
+              <span class="region-all-hint">{{ tr('不限区域与门店') }}</span>
             </span>
-            <span class="region-all-count">{{ dateAlertCount }} 条</span>
+            <span class="region-all-count">{{ tf('{n} 条', { n: dateAlertCount }) }}</span>
           </button>
 
           <div v-for="region in regionTree" :key="region.value" class="region-group">
@@ -270,10 +270,10 @@
                 <t-icon name="folder" />
               </span>
               <span class="region-row-copy">
-                <span class="region-row-title">{{ region.label }}</span>
-                <span class="region-row-hint">{{ region.stores.length }} 个门店</span>
+                <span class="region-row-title">{{ tr(region.label) }}</span>
+                <span class="region-row-hint">{{ tf('{n} 个门店', { n: region.stores.length }) }}</span>
               </span>
-              <span class="region-row-count">{{ region.count }} 条</span>
+              <span class="region-row-count">{{ tf('{n} 条', { n: region.count }) }}</span>
               <t-icon
                 v-if="region.stores.length"
                 :name="pendingRegion === region.value ? 'chevron-down' : 'chevron-right'"
@@ -288,8 +288,8 @@
                 :class="{ 'is-active': !pendingStore }"
                 @click="pickStore('')"
               >
-                <span class="store-name">全部门店</span>
-                <span class="store-count">{{ region.count }} 条</span>
+                <span class="store-name">{{ tr('全部门店') }}</span>
+                <span class="store-count">{{ tf('{n} 条', { n: region.count }) }}</span>
               </button>
               <button
                 v-for="store in region.stores"
@@ -299,21 +299,21 @@
                 :class="{ 'is-active': pendingStore === store.value }"
                 @click="pickStore(store.value)"
               >
-                <span class="store-name">{{ store.label }}</span>
-                <span class="store-count">{{ store.count }} 条</span>
+                <span class="store-name">{{ tr(store.label) }}</span>
+                <span class="store-count">{{ tf('{n} 条', { n: store.count }) }}</span>
               </button>
             </div>
           </div>
 
           <div v-if="!regionTree.length" class="region-empty">
             <t-icon name="folder-open" size="40px" />
-            <p>当日暂无可选区域</p>
+            <p>{{ tr('当日暂无可选区域') }}</p>
           </div>
         </div>
 
         <div class="picker-footer">
           <button type="button" class="picker-confirm" @click="confirmRegion">
-            查看 {{ pendingRegionCount }} 条告警
+            {{ tf('查看 {n} 条告警', { n: pendingRegionCount }) }}
           </button>
         </div>
       </div>
@@ -324,8 +324,8 @@
       :value="calendarValue"
       :min-date="calendarMinDate"
       :max-date="calendarMaxDate"
-      title="选择告警日期"
-      confirm-btn="确定"
+      :title="tr('选择告警日期')"
+      :confirm-btn="tr('确定')"
       @confirm="onCalendarConfirm"
     />
 
@@ -334,16 +334,16 @@
         <div class="dialog-icon">
           <t-icon name="error-circle-filled" />
         </div>
-        <div class="dialog-title">删除告警消息</div>
+        <div class="dialog-title">{{ tr('删除告警消息') }}</div>
         <div class="dialog-content">
-          确认删除所选 {{ selectedIds.length }} 条告警记录吗？删除后将无法恢复。
+          {{ tf('确认删除所选 {n} 条告警记录吗？删除后将无法恢复。', { n: selectedIds.length }) }}
         </div>
         <div class="dialog-actions">
           <button type="button" class="dialog-btn dialog-btn--ghost" @click="deleteDialogVisible = false">
-            取消
+            {{ tr('取消') }}
           </button>
           <button type="button" class="dialog-btn dialog-btn--danger" @click="confirmDelete">
-            删除
+            {{ tr('删除') }}
           </button>
         </div>
       </div>
@@ -358,6 +358,7 @@ import { Toast } from 'tdesign-mobile-vue'
 import { useNotificationStore } from '../../stores/notifications'
 import { alertEventTypes, eventTypeMap } from '../../data/device-notifications'
 import AppLogoMark from '../../components/AppLogoMark.vue'
+import { tr, tf } from '../../utils/i18n'
 
 const router = useRouter()
 const notificationStore = useNotificationStore()
@@ -409,15 +410,21 @@ const notifications = computed(() => notificationStore.items)
 
 const todayKey = toDateKey(new Date())
 
+// 时间展示只翻译「今天 / 昨天」前缀，具体时刻保持原样
+const displayTime = (value) => {
+  const dayKey = ['今天', '昨天'].find((key) => value.startsWith(key))
+  return dayKey ? `${tr(dayKey)}${value.slice(dayKey.length)}` : value
+}
+
 const selectedDateLabel = computed(() => {
   const date = new Date(selectedDate.value.replace(/-/g, '/'))
   const prefix = `${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-  if (selectedDate.value === todayKey) return `${prefix} 今天`
+  if (selectedDate.value === todayKey) return `${prefix} ${tr('今天')}`
   const yesterday = new Date()
   yesterday.setDate(yesterday.getDate() - 1)
-  if (selectedDate.value === toDateKey(yesterday)) return `${prefix} 昨天`
+  if (selectedDate.value === toDateKey(yesterday)) return `${prefix} ${tr('昨天')}`
   const weekMap = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
-  return `${prefix} ${weekMap[date.getDay()]}`
+  return `${prefix} ${tr(weekMap[date.getDay()])}`
 })
 
 const dateScopedNotifications = computed(() =>
@@ -459,7 +466,7 @@ const regionTree = computed(() => {
 
 const regionFilterLabel = computed(() => {
   if (!filters.region) return ''
-  return filters.store ? `${filters.region} · ${filters.store}` : filters.region
+  return filters.store ? `${tr(filters.region)} · ${tr(filters.store)}` : tr(filters.region)
 })
 
 const regionFilterCount = computed(() => {
@@ -471,8 +478,10 @@ const regionFilterCount = computed(() => {
 })
 
 const pendingRegionLabel = computed(() => {
-  if (!pendingRegion.value) return '全部区域'
-  return pendingStore.value ? `${pendingRegion.value} · ${pendingStore.value}` : pendingRegion.value
+  if (!pendingRegion.value) return tr('全部区域')
+  return pendingStore.value
+    ? `${tr(pendingRegion.value)} · ${tr(pendingStore.value)}`
+    : tr(pendingRegion.value)
 })
 
 const pendingRegionCount = computed(() => {
@@ -562,7 +571,7 @@ const activeFilterCount = computed(() => {
   return count
 })
 
-const eventLabel = (value) => eventTypeMap[value]?.label || '其他事件'
+const eventLabel = (value) => tr(eventTypeMap[value]?.label || '其他事件')
 
 const filteredNotifications = computed(() => {
   const keyword = filters.keyword.trim().toLowerCase()
@@ -644,7 +653,7 @@ const resetFilters = () => {
 
 const confirmDelete = () => {
   notificationStore.removeAlerts(selectedIds.value)
-  Toast.success(`已删除 ${selectedIds.value.length} 条告警`)
+  Toast.success(tf('已删除 {n} 条告警', { n: selectedIds.value.length }))
   selectedIds.value = []
   deleteDialogVisible.value = false
   manageMode.value = false

@@ -3,7 +3,7 @@
     <t-pull-down-refresh
       v-model="refreshing"
       class="todo-page-refresh"
-      :loading-texts="['下拉刷新', '松开刷新', '正在刷新', '刷新完成']"
+      :loading-texts="[tr('下拉刷新'), tr('松开刷新'), tr('正在刷新'), tr('刷新完成')]"
       @refresh="onRefresh"
     >
       <header class="todo-header">
@@ -16,11 +16,11 @@
         <div class="todo-header-content">
           <div class="todo-header-top">
             <div class="todo-header-copy">
-              <h1 class="todo-header-title">待办</h1>
-              <p class="todo-header-subtitle">聚焦当前需要处理的巡检、整改与审核任务</p>
+              <h1 class="todo-header-title">{{ tr('待办') }}</h1>
+              <p class="todo-header-subtitle">{{ tr('聚焦当前需要处理的巡检、整改与审核任务') }}</p>
             </div>
 
-            <button type="button" class="todo-refresh" aria-label="刷新任务" @click="refreshTodos">
+            <button type="button" class="todo-refresh" :aria-label="tr('刷新任务')" @click="refreshTodos">
               <t-icon name="refresh" />
             </button>
           </div>
@@ -35,7 +35,7 @@
               @click="onTabChange(tab.value)"
             >
               <t-icon class="todo-status-watermark" :name="getTabIcon(tab.value)" />
-              <span class="todo-status-label">{{ tab.label }}</span>
+              <span class="todo-status-label">{{ tr(tab.label) }}</span>
               <span class="todo-status-count">{{ tab.count }}</span>
             </button>
           </div>
@@ -45,12 +45,12 @@
       <section class="app-section todo-stream-section">
         <div class="todo-stream-head">
           <div class="todo-stream-title-row">
-            <h2 class="todo-stream-title">{{ currentTabMeta.label }}</h2>
+            <h2 class="todo-stream-title">{{ tr(currentTabMeta.label) }}</h2>
             <span class="todo-stream-badge" :class="`todo-stream-badge--${currentTabTone}`">
-              {{ currentTodos.length }} 项
+              {{ tf('{n} 项', { n: currentTodos.length }) }}
             </span>
           </div>
-          <p class="todo-stream-note">{{ currentTabMeta.note }}</p>
+          <p class="todo-stream-note">{{ tr(currentTabMeta.note) }}</p>
         </div>
 
         <div class="todo-list">
@@ -76,16 +76,16 @@
                 </div>
                 <div class="todo-card-copy">
                   <div class="todo-card-topline">
-                    <h3 class="todo-card-title">{{ item.storeName }}</h3>
+                    <h3 class="todo-card-title">{{ tr(item.storeName) }}</h3>
                     <span class="todo-card-time">{{ getTimeLabel(item) }}</span>
                   </div>
                   <span class="todo-card-id">{{ item.id }}</span>
                   <div class="todo-card-chips">
                     <span class="todo-chip todo-chip--status" :class="getStatusTone(item)">
-                      {{ getStatusText(item) }}
+                      {{ tr(getStatusText(item)) }}
                     </span>
                     <span v-if="activeTab !== 'pending'" class="todo-chip todo-chip--issue">
-                      问题 {{ item.issueCount }} 个
+                      {{ tf('问题 {n} 个', { n: item.issueCount }) }}
                     </span>
                     <span v-if="item.sourceType === 'ai'" class="todo-chip todo-chip--ai">AI</span>
                   </div>
@@ -94,40 +94,40 @@
 
               <div class="todo-meta-grid">
                 <div class="todo-meta-item">
-                  <span class="todo-meta-label">巡检模板</span>
-                  <span class="todo-meta-value">{{ item.templateName }}</span>
+                  <span class="todo-meta-label">{{ tr('巡检模板') }}</span>
+                  <span class="todo-meta-value">{{ tr(item.templateName) }}</span>
                 </div>
                 <div class="todo-meta-item">
-                  <span class="todo-meta-label">巡检方式</span>
-                  <span class="todo-meta-value">{{ item.method }}</span>
+                  <span class="todo-meta-label">{{ tr('巡检方式') }}</span>
+                  <span class="todo-meta-value">{{ tr(item.method) }}</span>
                 </div>
                 <div class="todo-meta-item">
-                  <span class="todo-meta-label">{{ getPersonLabel() }}</span>
+                  <span class="todo-meta-label">{{ tr(getPersonLabel()) }}</span>
                   <span class="todo-meta-value">{{ getPersonValue(item) }}</span>
                 </div>
                 <div class="todo-meta-item">
-                  <span class="todo-meta-label">{{ getExtraLabel() }}</span>
+                  <span class="todo-meta-label">{{ tr(getExtraLabel()) }}</span>
                   <span class="todo-meta-value">{{ getExtraValue(item) }}</span>
                 </div>
               </div>
 
               <div v-if="activeTab === 'rectify' && item.rejectReason" class="todo-reject">
                 <t-icon name="error-triangle-filled" class="todo-reject-icon" />
-                <span class="todo-reject-text">驳回原因：{{ item.rejectReason }}</span>
+                <span class="todo-reject-text">{{ tf('驳回原因：{reason}', { reason: tr(item.rejectReason) }) }}</span>
               </div>
 
               <div v-if="activeTab === 'completed' && item.reviewOpinion" class="todo-opinion">
                 <t-icon name="check-circle-filled" class="todo-opinion-icon" />
-                <span>审核意见：{{ item.reviewOpinion }}</span>
+                <span>{{ tf('审核意见：{opinion}', { opinion: tr(item.reviewOpinion) }) }}</span>
               </div>
 
               <div v-if="activeTab === 'completed' && !item.issueCount" class="todo-opinion">
                 <t-icon name="check-circle-filled" class="todo-opinion-icon" />
-                <span>本次巡检全部检查项合格，已自动归档</span>
+                <span>{{ tr('本次巡检全部检查项合格，已自动归档') }}</span>
               </div>
 
               <div class="todo-card-foot">
-                <span class="todo-type-pill">{{ item.method }}</span>
+                <span class="todo-type-pill">{{ tr(item.method) }}</span>
 
                 <div class="todo-card-actions">
                   <button
@@ -136,7 +136,7 @@
                     :class="`todo-action--${getActionTone()}`"
                     @click.stop="handlePrimary(item)"
                   >
-                    {{ getActionLabel() }}
+                    {{ tr(getActionLabel()) }}
                   </button>
                 </div>
               </div>
@@ -147,8 +147,8 @@
             <div class="todo-empty-icon">
               <t-icon name="task-checked" />
             </div>
-            <div class="todo-empty-title">{{ getEmptyText() }}</div>
-            <div class="todo-empty-note">当前筛选下没有待处理内容</div>
+            <div class="todo-empty-title">{{ tr(getEmptyText()) }}</div>
+            <div class="todo-empty-note">{{ tr('当前筛选下没有待处理内容') }}</div>
           </div>
         </div>
       </section>
@@ -161,6 +161,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Toast } from 'tdesign-mobile-vue'
 import { useTodoStore } from '../../stores/todo'
+import { tr, tf } from '../../utils/i18n'
 
 const route = useRoute()
 const router = useRouter()
@@ -218,7 +219,7 @@ const onTabChange = (value) => {
 const onRefresh = () => {
   window.setTimeout(() => {
     refreshing.value = false
-    Toast.success('任务已同步')
+    Toast.success(tr('任务已同步'))
   }, 800)
 }
 
@@ -226,7 +227,7 @@ const refreshTodos = () => {
   loading.value = true
   window.setTimeout(() => {
     loading.value = false
-    Toast.success('任务已同步')
+    Toast.success(tr('任务已同步'))
   }, 600)
 }
 
@@ -247,7 +248,11 @@ const handlePrimary = (item) => {
 }
 
 const getTimeLabel = (item) => {
-  if (activeTab.value === 'pending') return item.deadline
+  if (activeTab.value === 'pending') {
+    return (item.deadline || '')
+      .replace(/^今天/, tr('今天'))
+      .replace(/^明天/, tr('明天'))
+  }
   if (activeTab.value === 'review') return item.rectifiedAt || item.createdAt
   if (activeTab.value === 'completed') return item.reviewedAt || item.createdAt
   return item.createdAt
@@ -260,9 +265,9 @@ const getPersonLabel = () => {
 }
 
 const getPersonValue = (item) => {
-  if (activeTab.value === 'pending') return item.executors.join('、')
-  if (activeTab.value === 'rectify') return item.rectifier
-  return item.reviewer
+  if (activeTab.value === 'pending') return item.executors.map((name) => tr(name)).join(tr('、'))
+  if (activeTab.value === 'rectify') return tr(item.rectifier)
+  return tr(item.reviewer)
 }
 
 const getExtraLabel = () => {
@@ -274,7 +279,7 @@ const getExtraLabel = () => {
 
 const getExtraValue = (item) => {
   if (activeTab.value === 'pending') return item.generatedAt
-  if (activeTab.value === 'rectify') return item.submitter
+  if (activeTab.value === 'rectify') return tr(item.submitter)
   if (activeTab.value === 'review') return item.rectifiedAt || '—'
   return item.reviewedAt || item.createdAt
 }

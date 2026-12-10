@@ -12,7 +12,7 @@
             @click="switchView('video')"
           >
             <t-icon name="video" />
-            视频广场
+            {{ tr('视频广场') }}
           </button>
           <button
             type="button"
@@ -21,11 +21,11 @@
             @click="switchView('map')"
           >
             <t-icon name="location" />
-            点位地图
+            {{ tr('点位地图') }}
           </button>
         </div>
 
-        <button type="button" class="grid-entry" @click="openMultiViewSettings" aria-label="多画面设置">
+        <button type="button" class="grid-entry" @click="openMultiViewSettings" :aria-label="tr('多画面设置')">
           <t-icon name="grid-view" />
         </button>
       </div>
@@ -33,12 +33,12 @@
       <div class="enterprise-row">
         <button type="button" class="enterprise-trigger" @click="openRegionPicker">
           <t-icon name="location" class="enterprise-pin" />
-          <span class="enterprise-owner">当前所属</span>
+          <span class="enterprise-owner">{{ tr('当前所属') }}</span>
           <span class="enterprise-name">{{ currentRegionLabel }}</span>
         </button>
         <button type="button" class="switch-chip" @click="openRegionPicker">
           <t-icon name="swap" />
-          切换
+          {{ tr('切换') }}
         </button>
       </div>
     </header>
@@ -51,13 +51,13 @@
           v-model="searchText"
           class="search-input"
           type="text"
-          placeholder="搜索摄像头、区域名称"
+          :placeholder="tr('搜索摄像头、区域名称')"
         />
         <button
           v-if="searchText"
           type="button"
           class="search-clear"
-          aria-label="清空搜索"
+          :aria-label="tr('清空搜索')"
           @click="searchText = ''"
         >
           <t-icon name="close-circle-filled" />
@@ -75,7 +75,7 @@
           :class="{ active: activeFilter === tab.value }"
           @click="activeFilter = tab.value"
         >
-          <span>{{ tab.label }}</span>
+          <span>{{ tr(tab.label) }}</span>
           <span class="segment-count">{{ getFilterCount(tab.value) }}</span>
         </button>
       </div>
@@ -84,7 +84,7 @@
     <t-pull-down-refresh
       v-model="deviceRefreshing"
       class="device-refresh"
-      :loading-texts="['下拉刷新设备', '松开同步设备', '设备同步中', '设备已更新']"
+      :loading-texts="[tr('下拉刷新设备'), tr('松开同步设备'), tr('设备同步中'), tr('设备已更新')]"
       @refresh="onDeviceRefresh"
     >
       <div class="device-grid">
@@ -112,7 +112,7 @@
               <img
                 v-if="device.thumbnail && !failedThumbIds.has(device.id)"
                 :src="device.thumbnail"
-                :alt="device.name"
+                :alt="tr(device.name)"
                 loading="lazy"
                 decoding="async"
                 :class="{ 'is-loaded': loadedThumbIds.has(device.id) }"
@@ -122,13 +122,13 @@
               <span class="status-tag" :class="device.status">{{ getStatusText(device.status) }}</span>
             </div>
             <div class="device-info">
-              <div class="device-name">{{ device.name }}</div>
-              <div class="device-store">{{ device.storeName }}</div>
+              <div class="device-name">{{ tr(device.name) }}</div>
+              <div class="device-store">{{ tr(device.storeName) }}</div>
             </div>
           </div>
 
           <div v-if="filteredDevices.length === 0" class="device-empty">
-            <t-empty description="暂无设备" />
+            <t-empty :description="tr('暂无设备')" />
           </div>
         </template>
       </div>
@@ -154,7 +154,7 @@
           :class="{ active: mapMode === 'store' }"
           @click="switchMapMode('store')"
         >
-          门店定位
+          {{ tr('门店定位') }}
         </button>
         <button
           type="button"
@@ -162,7 +162,7 @@
           :class="{ active: mapMode === 'device' }"
           @click="switchMapMode('device')"
         >
-          设备定位
+          {{ tr('设备定位') }}
         </button>
       </div>
 
@@ -170,23 +170,23 @@
         <span class="map-summary-dot" />
         {{
           mapMode === 'store'
-            ? `${mapStoresWithCounts.length} 个门店 · ${mapDevices.length} 台设备`
-            : `${mapDevices.length} 个监控点位`
+            ? tf('{n} 个门店 · {m} 台设备', { n: mapStoresWithCounts.length, m: mapDevices.length })
+            : tf('{n} 个监控点位', { n: mapDevices.length })
         }}
       </div>
 
       <!-- 门店设备列表 -->
       <transition name="map-sheet">
         <section v-if="storeSheetVisible && selectedStoreData" class="map-sheet">
-          <button type="button" class="map-sheet-grabber" aria-label="关闭门店设备列表" @click="closeStoreSheet">
+          <button type="button" class="map-sheet-grabber" :aria-label="tr('关闭门店设备列表')" @click="closeStoreSheet">
             <i />
           </button>
           <div class="map-sheet-head">
             <div class="map-sheet-title">
-              <h3>{{ selectedStoreData.name }}</h3>
-              <p>{{ selectedStoreData.area }} · 共 {{ selectedStoreData.deviceCount }} 台设备</p>
+              <h3>{{ tr(selectedStoreData.name) }}</h3>
+              <p>{{ tr(selectedStoreData.area) }} · {{ tf('共 {n} 台设备', { n: selectedStoreData.deviceCount }) }}</p>
             </div>
-            <button type="button" class="map-sheet-close" aria-label="关闭" @click="closeStoreSheet">
+            <button type="button" class="map-sheet-close" :aria-label="tr('关闭')" @click="closeStoreSheet">
               <t-icon name="close" />
             </button>
           </div>
@@ -201,27 +201,27 @@
             >
               <div class="map-device-card-head">
                 <span class="map-device-dot" :class="device.status" />
-                <strong>{{ device.name }}</strong>
+                <strong>{{ tr(device.name) }}</strong>
                 <span class="map-state" :class="device.status">{{ getStatusText(device.status) }}</span>
               </div>
               <div class="map-device-rows">
-                <div class="map-device-row"><span>设备License</span><em>{{ device.license }}</em></div>
-                <div class="map-device-row"><span>所属区域</span><em>{{ device.area }}</em></div>
-                <div class="map-device-row"><span>设备类型</span><em>{{ device.type }}</em></div>
+                <div class="map-device-row"><span>{{ tr('设备License') }}</span><em>{{ device.license }}</em></div>
+                <div class="map-device-row"><span>{{ tr('所属区域') }}</span><em>{{ tr(device.area) }}</em></div>
+                <div class="map-device-row"><span>{{ tr('设备类型') }}</span><em>{{ tr(device.type) }}</em></div>
                 <div class="map-device-row">
-                  <span>最近事件</span>
-                  <em :class="{ 'is-event': device.lastEvent }">{{ device.lastEvent || '暂无事件' }}</em>
+                  <span>{{ tr('最近事件') }}</span>
+                  <em :class="{ 'is-event': device.lastEvent }">{{ device.lastEvent || tr('暂无事件') }}</em>
                 </div>
               </div>
               <div class="map-device-card-foot">
                 <span>{{ device.lat }}°N，{{ device.lng }}°E</span>
-                <span class="map-device-link">查看详情<t-icon name="chevron-right" /></span>
+                <span class="map-device-link">{{ tr('查看详情') }}<t-icon name="chevron-right" /></span>
               </div>
             </button>
 
             <div v-if="!selectedStoreDevices.length" class="map-sheet-empty">
               <t-icon name="video" />
-              <p>该门店下暂无设备</p>
+              <p>{{ tr('该门店下暂无设备') }}</p>
             </div>
           </div>
         </section>
@@ -230,37 +230,37 @@
       <!-- 设备详情 -->
       <transition name="map-sheet">
         <section v-if="deviceSheetVisible && selectedMapDeviceData" class="map-sheet map-sheet--device">
-          <button type="button" class="map-sheet-grabber" aria-label="关闭设备详情" @click="closeDeviceSheet">
+          <button type="button" class="map-sheet-grabber" :aria-label="tr('关闭设备详情')" @click="closeDeviceSheet">
             <i />
           </button>
           <div class="map-sheet-head">
             <div class="map-sheet-title">
-              <h3>{{ selectedMapDeviceData.name }}</h3>
+              <h3>{{ tr(selectedMapDeviceData.name) }}</h3>
               <p>
                 <span class="map-state" :class="selectedMapDeviceData.status">
                   {{ getStatusText(selectedMapDeviceData.status) }}
                 </span>
-                {{ selectedMapDeviceData.storeName }}
+                {{ tr(selectedMapDeviceData.storeName) }}
               </p>
             </div>
-            <button type="button" class="map-sheet-close" aria-label="关闭" @click="closeDeviceSheet">
+            <button type="button" class="map-sheet-close" :aria-label="tr('关闭')" @click="closeDeviceSheet">
               <t-icon name="close" />
             </button>
           </div>
 
           <div class="map-sheet-body">
             <div class="map-device-rows map-device-rows--detail">
-              <div class="map-device-row"><span>设备License</span><em>{{ selectedMapDeviceData.license }}</em></div>
-              <div class="map-device-row"><span>所属区域</span><em>{{ selectedMapDeviceData.area }}</em></div>
-              <div class="map-device-row"><span>设备类型</span><em>{{ selectedMapDeviceData.type }}</em></div>
+              <div class="map-device-row"><span>{{ tr('设备License') }}</span><em>{{ selectedMapDeviceData.license }}</em></div>
+              <div class="map-device-row"><span>{{ tr('所属区域') }}</span><em>{{ tr(selectedMapDeviceData.area) }}</em></div>
+              <div class="map-device-row"><span>{{ tr('设备类型') }}</span><em>{{ tr(selectedMapDeviceData.type) }}</em></div>
               <div class="map-device-row">
-                <span>坐标</span>
+                <span>{{ tr('坐标') }}</span>
                 <em>{{ selectedMapDeviceData.lat }}°N，{{ selectedMapDeviceData.lng }}°E</em>
               </div>
               <div class="map-device-row">
-                <span>最近事件</span>
+                <span>{{ tr('最近事件') }}</span>
                 <em :class="{ 'is-event': selectedMapDeviceData.lastEvent }">
-                  {{ selectedMapDeviceData.lastEvent || '暂无事件' }}
+                  {{ selectedMapDeviceData.lastEvent || tr('暂无事件') }}
                 </em>
               </div>
             </div>
@@ -268,7 +268,7 @@
             <div class="map-sheet-actions">
               <button type="button" class="map-action map-action--primary" @click="openLiveVideo(selectedMapDeviceData)">
                 <t-icon name="video" />
-                实时视频
+                {{ tr('实时视频') }}
               </button>
             </div>
           </div>
@@ -278,14 +278,15 @@
 
     <RegionTreeSheet
       v-model:visible="showRegionPicker"
-      title="切换所属区域"
-      :tree="regionTree"
+      :title="tr('切换所属区域')"
+      :tree="regionTreeForDisplay"
       :model-value="selectedStoreId"
-      unit="台"
-      root-label="全部设备"
-      root-desc="当前企业下所有监控点位"
+      :unit="tr('台')"
+      :root-label="tr('全部设备')"
+      :root-desc="tr('当前企业下所有监控点位')"
       :root-count="devices.length"
-      leaf-hint="查看该区域设备"
+      :leaf-hint="tr('查看该区域设备')"
+      :empty-path-label="tr('全部区域')"
       :confirm-label="regionConfirmLabel"
       @confirm="onRegionConfirm"
     />
@@ -299,6 +300,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Toast } from 'tdesign-mobile-vue'
 import { buildImageUrl } from '../../utils/media'
+import { tr, tf } from '../../utils/i18n'
 import VideoMapCanvas from '../../components/VideoMapCanvas.vue'
 import RegionTreeSheet from '../../components/RegionTreeSheet.vue'
 import AppLogoMark from '../../components/AppLogoMark.vue'
@@ -409,6 +411,17 @@ const regionTree = ref([
   }
 ])
 
+// 区域树展示文案本地化
+const regionTreeForDisplay = computed(() => {
+  const localize = (nodes) =>
+    nodes.map((node) => ({
+      ...node,
+      label: tr(node.label),
+      children: node.children ? localize(node.children) : undefined
+    }))
+  return localize(regionTree.value)
+})
+
 const thumbnailUrl = buildImageUrl(
   'wide angle surveillance camera still of a large modern factory warehouse interior, tall steel storage racks, overhead industrial lights, workers in yellow safety vests walking on a glossy reflective floor, bright daylight, realistic CCTV footage',
   'landscape_4_3'
@@ -489,8 +502,8 @@ const mapStores = [
 ]
 
 const regionConfirmLabel = (node) => {
-  if (!node) return `查看全部设备 (${devices.value.length}台)`
-  return `查看 ${node.label} (${node.deviceCount ?? 0}台)`
+  if (!node) return tf('查看全部设备 ({n}台)', { n: devices.value.length })
+  return tf('查看 {name} ({n}台)', { name: tr(node.label), n: node.deviceCount ?? 0 })
 }
 
 const regionNodeMap = computed(() => {
@@ -511,7 +524,7 @@ const regionNodeMap = computed(() => {
 
 const buildRegionPath = (value) => {
   if (!value) {
-    return '全部区域'
+    return tr('全部区域')
   }
 
   const path = []
@@ -526,14 +539,14 @@ const buildRegionPath = (value) => {
     path.shift()
   }
 
-  return path.join(' / ')
+  return path.map(tr).join(' / ')
 }
 
 const selectedRegionFullPath = computed(() => buildRegionPath(selectedStoreId.value))
 
 const currentRegionLabel = computed(() => {
   if (!selectedStoreId.value) {
-    return currentEnterprise.value.name
+    return tr(currentEnterprise.value.name)
   }
   return selectedRegionFullPath.value
 })
@@ -593,6 +606,7 @@ const filteredDevices = computed(() => {
 const mapDevices = computed(() =>
   filteredDevices.value.map(device => ({
     ...device,
+    name: tr(device.name),
     online: device.status === 'online'
   }))
 )
@@ -601,6 +615,8 @@ const mapStoresWithCounts = computed(() =>
   mapStores
     .map(store => ({
       ...store,
+      name: tr(store.name),
+      area: tr(store.area),
       deviceCount: filteredDevices.value.filter(device => device.storeId === store.id).length
     }))
     .filter(store => store.deviceCount > 0)
@@ -663,7 +679,7 @@ const closeDeviceSheet = () => {
 
 const openLiveVideo = (device) => {
   if (device.status === 'offline') {
-    Toast.error('设备离线，无法查看实时视频')
+    Toast.error(tr('设备离线，无法查看实时视频'))
     return
   }
   router.push(`/video-player/${device.id}`)
@@ -684,7 +700,7 @@ const openMultiViewSettings = () => {
 const onDeviceRefresh = () => {
   setTimeout(() => {
     deviceRefreshing.value = false
-    Toast.success('设备数据已更新')
+    Toast.success(tr('设备数据已更新'))
   }, 900)
 }
 
@@ -693,12 +709,12 @@ const getStatusText = (status) => {
     online: '在线',
     offline: '离线'
   }
-  return texts[status] || '未知'
+  return tr(texts[status] || '未知')
 }
 
 const openDevice = (device) => {
   if (device.status === 'offline') {
-    Toast.error('设备离线，无法查看实时视频')
+    Toast.error(tr('设备离线，无法查看实时视频'))
     return
   }
   router.push(`/video-player/${device.id}`)
