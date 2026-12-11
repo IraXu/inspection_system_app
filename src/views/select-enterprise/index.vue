@@ -18,27 +18,9 @@
             <p class="auth-subtitle">您需要进入的企业</p>
           </div>
         </div>
-        <div class="demo-switch">
-          <button
-            type="button"
-            class="demo-switch-item"
-            :class="{ 'is-active': !hasEnterprise }"
-            @click="hasEnterprise = false"
-          >
-            无企业
-          </button>
-          <button
-            type="button"
-            class="demo-switch-item"
-            :class="{ 'is-active': hasEnterprise }"
-            @click="hasEnterprise = true"
-          >
-            有企业
-          </button>
-        </div>
       </div>
 
-      <div v-if="!hasEnterprise" class="ent-empty">
+      <div v-if="!enterpriseDemo.hasEnterprise" class="ent-empty">
         <span class="ent-empty-art">
           <t-icon name="city" />
         </span>
@@ -74,30 +56,48 @@
       </div>
 
       <div class="ent-join">
-        <div class="ent-join-title">
-          <img class="ent-join-icon" :src="joinIcon" alt="" />
-          <span>加入新企业</span>
-        </div>
-        <p class="ent-join-desc">输入企业管理员提供的企业码</p>
+        <button
+          type="button"
+          class="ent-join-toggle"
+          :class="{ 'is-open': joinExpanded }"
+          :aria-expanded="joinExpanded ? 'true' : 'false'"
+          @click="joinExpanded = !joinExpanded"
+        >
+          <span class="ent-join-icon-wrap">
+            <img class="ent-join-icon" :src="joinIcon" alt="" />
+          </span>
+          <span class="ent-join-copy">
+            <span class="ent-join-title">加入新企业</span>
+            <span class="ent-join-desc">输入企业管理员提供的企业码</span>
+          </span>
+          <t-icon name="chevron-down" class="ent-join-caret" />
+        </button>
 
-        <div class="ent-join-card">
-          <label class="ent-code">
-            <img class="ent-code-icon" :src="joinIcon" alt="" />
-            <input
-              v-model="enterpriseCode"
-              type="text"
-              placeholder="请输入企业码"
-              autocomplete="off"
-            />
-          </label>
+        <transition name="ent-join-expand">
+          <div v-if="joinExpanded" class="ent-join-card">
+            <label class="ent-code">
+              <img class="ent-code-icon" :src="joinIcon" alt="" />
+              <input
+                v-model="enterpriseCode"
+                type="text"
+                placeholder="请输入企业码"
+                autocomplete="off"
+              />
+            </label>
 
-          <button type="button" class="auth-submit ent-submit" @click="joinEnterprise">
-            <span>申请加入企业</span>
-            <t-icon name="arrow-right" />
-          </button>
+            <button
+              type="button"
+              class="auth-submit ent-submit"
+              :disabled="!enterpriseCode.trim()"
+              @click="joinEnterprise"
+            >
+              <span>申请加入企业</span>
+              <t-icon name="arrow-right" />
+            </button>
 
-          <p class="ent-tip">提交申请后将进入企业审核流程，审核通过后可切换为当前企业</p>
-        </div>
+            <p class="ent-tip">提交后由管理员审核，通过后可切换</p>
+          </div>
+        </transition>
       </div>
     </div>
 
@@ -132,14 +132,14 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Toast } from 'tdesign-mobile-vue'
 import joinIcon from '../../assets/images/enterprise-join-icon.svg'
+import { useEnterpriseDemoStore } from '../../stores/enterprise-demo'
 
 const router = useRouter()
+const enterpriseDemo = useEnterpriseDemoStore()
 
 const enterpriseCode = ref('')
 const pendingEnterprise = ref(null)
-
-// 原型演示开关：默认展示已加入企业的列表状态
-const hasEnterprise = ref(true)
+const joinExpanded = ref(false)
 
 const enterprises = ref([
   {
@@ -214,37 +214,6 @@ const joinEnterprise = () => {
 .ent-head .auth-heading {
   flex: 1;
   min-width: 0;
-}
-
-.demo-switch {
-  display: inline-flex;
-  flex-shrink: 0;
-  margin-top: 8px;
-  padding: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.48);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.demo-switch-item {
-  height: 24px;
-  padding: 0 9px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #7b8794;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.demo-switch-item.is-active {
-  background: #ffffff;
-  color: var(--auth-primary);
-  box-shadow: 0 3px 8px rgba(61, 78, 245, 0.12);
 }
 
 /* 无企业空态 */
@@ -395,50 +364,106 @@ const joinEnterprise = () => {
   font-size: 20px;
 }
 
-/* 加入新企业 */
+/* 加入新企业：默认折叠，点击展开输入区 */
 .ent-join {
-  margin-top: 26px;
+  margin-top: 18px;
 }
 
-.ent-join-title {
+.ent-join-toggle {
   display: flex;
   align-items: center;
-  gap: 7px;
-  color: var(--auth-ink);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 25px;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px dashed rgba(61, 78, 245, 0.34);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.ent-join-toggle.is-open {
+  border-style: solid;
+  border-color: rgba(61, 78, 245, 0.45);
+  background: #ffffff;
+}
+
+.ent-join-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--auth-primary-soft);
 }
 
 .ent-join-icon {
   width: 17px;
   height: 17px;
-  flex-shrink: 0;
   display: block;
 }
 
+.ent-join-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ent-join-title {
+  color: var(--auth-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
 .ent-join-desc {
-  margin-top: 8px;
   color: var(--auth-sub);
-  font-size: 13px;
-  line-height: 19px;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.ent-join-caret {
+  flex-shrink: 0;
+  color: var(--auth-sub);
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.ent-join-toggle.is-open .ent-join-caret {
+  transform: rotate(180deg);
 }
 
 .ent-join-card {
-  margin-top: 14px;
-  padding: 16px;
-  border-radius: 20px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 10px 26px rgba(31, 45, 90, 0.06);
+}
+
+.ent-join-expand-enter-active,
+.ent-join-expand-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ent-join-expand-enter-from,
+.ent-join-expand-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 .ent-code {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 52px;
-  padding: 0 16px;
-  border-radius: 14px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
   background: #f4f5fa;
 }
 
@@ -469,15 +494,17 @@ const joinEnterprise = () => {
 }
 
 .ent-submit {
-  margin-top: 16px;
+  margin-top: 12px;
+  height: 46px;
+  font-size: 15px;
 }
 
 .ent-tip {
-  margin-top: 14px;
+  margin-top: 10px;
   text-align: center;
   color: #9aa2b5;
   font-size: 11px;
-  line-height: 18px;
+  line-height: 16px;
 }
 
 /* 切换企业确认弹层 */

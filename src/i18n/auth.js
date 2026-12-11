@@ -1,7 +1,7 @@
 // 登录、注册、找回密码与企业选择页文案字典：中文 -> 英文
 export default {
   // 登录
-  '欢迎登录 鹤梦云视觉物联': 'Welcome to GrusHome IoT',
+  '欢迎使用': 'Welcome',
   '让巡检更智能、更高效': 'Smarter, more efficient inspections',
   '中国大陆': 'Chinese mainland',
   '记住账号': 'Remember account',
@@ -56,7 +56,6 @@ export default {
   '加入新企业': 'Join a new company',
   '输入企业管理员提供的企业码': 'Enter the company code provided by your admin',
   '申请加入企业': 'Request to join',
-  '提交申请后将进入企业审核流程，审核通过后可切换为当前企业':
-    'Your request will be reviewed by the company admin. Once approved, you can switch to this company.',
+  '提交后由管理员审核，通过后可切换': 'Reviewed by your admin. Switch once approved.',
   '请输入企业码': 'Enter company code'
 }

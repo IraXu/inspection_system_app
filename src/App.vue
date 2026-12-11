@@ -30,6 +30,28 @@
           <span>重置隐私弹窗</span>
         </button>
       </template>
+
+      <template v-if="route.name === 'select-enterprise'">
+        <span class="toolbar-divider"></span>
+        <div class="toolbar-switch" role="group" aria-label="切换企业状态">
+          <button
+            type="button"
+            class="toolbar-switch-item"
+            :class="{ 'is-active': !enterpriseDemo.hasEnterprise }"
+            @click="enterpriseDemo.setHasEnterprise(false)"
+          >
+            无企业
+          </button>
+          <button
+            type="button"
+            class="toolbar-switch-item"
+            :class="{ 'is-active': enterpriseDemo.hasEnterprise }"
+            @click="enterpriseDemo.setHasEnterprise(true)"
+          >
+            有企业
+          </button>
+        </div>
+      </template>
     </div>
 
     <div class="preview-stage">
@@ -109,8 +131,10 @@ import SplashScreen from './components/SplashScreen.vue'
 import { grantPrivacyConsent, privacyConsentGranted, revokePrivacyConsent } from './utils/privacy-consent'
 import { initThirdPartySdks } from './utils/sdk'
 import { installDomTranslator } from './utils/dom-i18n'
+import { useEnterpriseDemoStore } from './stores/enterprise-demo'
 
 const route = useRoute()
+const enterpriseDemo = useEnterpriseDemoStore()
 
 const previewEnabled = ref(true)
 const booting = ref(true)
@@ -346,6 +370,35 @@ const onPreviewScroll = () => {
 
 .privacy-reset:active {
   background: rgba(61, 108, 245, 0.14);
+}
+
+/* 企业选择页演示开关：有企业 / 无企业 */
+.toolbar-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(225, 231, 241, 0.8);
+}
+
+.toolbar-switch-item {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b7c96;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.toolbar-switch-item.is-active {
+  background: #ffffff;
+  color: #3d6cf5;
+  box-shadow: 0 2px 6px rgba(23, 38, 69, 0.14);
 }
 
 .preview-stage {

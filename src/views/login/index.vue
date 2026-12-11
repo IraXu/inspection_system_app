@@ -8,7 +8,10 @@
     </div>
 
     <div class="auth-body">
-      <h1 class="auth-title">欢迎登录 鹤梦云视觉物联</h1>
+      <h1 class="auth-title">
+        <span>欢迎使用</span>
+        <span class="auth-brand">鹤梦云视觉物联</span>
+      </h1>
       <p class="auth-subtitle">让巡检更智能、更高效</p>
 
       <button
@@ -32,13 +35,8 @@
         />
 
         <div class="auth-row">
-          <button type="button" class="auth-check" @click="formData.remember = !formData.remember">
-            <span class="auth-tick" :class="{ 'is-checked': formData.remember }">
-              <t-icon name="check" />
-            </span>
-            <span>记住账号</span>
-          </button>
-          <button type="button" class="auth-link" @click="forgotPassword">忘记密码？</button>
+          <button type="button" class="auth-link auth-link-muted" @click="goToRegister">注册</button>
+          <button type="button" class="auth-link auth-link-muted" @click="forgotPassword">忘记密码？</button>
         </div>
 
         <button type="button" class="auth-submit" :disabled="loading" @click="onSubmit">
@@ -46,11 +44,6 @@
           <t-icon v-if="!loading" name="arrow-right" />
           <span v-else class="auth-spinner"></span>
         </button>
-
-        <div class="auth-footer">
-          <span>还没有账号？</span>
-          <button type="button" class="auth-link" @click="goToRegister">立即注册</button>
-        </div>
       </div>
     </div>
 
@@ -174,8 +167,7 @@ const servers = [
 const formData = ref({
   country: getSavedCountryCode(),
   phone: '',
-  password: '',
-  remember: false
+  password: ''
 })
 
 const loading = ref(false)
@@ -252,6 +244,17 @@ const goToRegister = () => {
     linear-gradient(180deg, #e9eefc 0%, #f2f5fe 26%, #fbfcff 58%, #ffffff 100%);
 }
 
+/* 标题区：问候语与品牌名分两行 */
+.auth-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.auth-brand {
+  display: block;
+}
+
 /* 服务器切换入口 */
 .auth-region {
   gap: 6px;
@@ -291,6 +294,12 @@ const goToRegister = () => {
 
 .auth-region:active .auth-region-caret {
   transform: translateY(1px);
+}
+
+/* 注册 / 忘记密码：灰色文字入口 */
+.auth-row .auth-link-muted {
+  color: #5b6478;
+  font-weight: 500;
 }
 
 /* 服务器切换弹层 */
