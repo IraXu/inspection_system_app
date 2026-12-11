@@ -33,6 +33,43 @@ export default {
   '退出当前账号?': 'Sign out of this account?',
   '退出后将返回登录页，当前企业与巡检数据展示会结束。':
     'You will return to the sign-in page and the current company and inspection data will be closed.',
+  '注销账号': 'Delete account',
+  '注销后，账号与相关数据将被永久删除且无法恢复，请确认已备份需要保留的记录。':
+    'Your account and related data will be permanently deleted and cannot be recovered. Make sure you have backed up anything you want to keep.',
+  '归属企业': 'Company',
+  '账号': 'Account',
+  '手机号': 'Phone number',
+  '将会被删除': 'What will be deleted',
+  '账号信息': 'Account info',
+  '手机号、密码、姓名及企业成员身份':
+    'Phone number, password, name and company membership',
+  '巡检数据': 'Inspection data',
+  '计划、任务、检查项与整改结果':
+    'Plans, tasks, check items and rectification results',
+  '照片与录像': 'Photos and recordings',
+  '巡检取证、整改照片及云端录像':
+    'Inspection evidence, rectification photos and cloud recordings',
+  '告警与消息': 'Alerts and messages',
+  '设备告警记录、系统消息及通知设置':
+    'Device alert records, system messages and notification settings',
+  '其他数据': 'Other data',
+  '个人设置与本地缓存': 'Personal settings and local cache',
+  '注销后不可恢复': 'This cannot be undone',
+  '注销前请注意': 'Before you delete',
+  '企业账号的巡检与设备数据可能归企业所有，请先与企业管理员确认。':
+    'For company accounts, inspection and device data may be owned by the company. Confirm with your company administrator first.',
+  '注销后同一手机号可重新注册，但原账号数据无法找回。':
+    'The same phone number can be used to register again, but the original data cannot be recovered.',
+  '账号将立即退出登录，数据将立刻删除。':
+    'You will be signed out immediately and your data will be deleted right away.',
+  '我已阅读并了解上述后果': 'I have read and understand the consequences above',
+  '确认注销账号': 'Delete account',
+  '暂不注销': 'Keep my account',
+  '确认注销账号？': 'Delete this account?',
+  '注销后账号与所有相关数据将被永久删除，无法恢复。':
+    'Your account and all related data will be permanently deleted and cannot be recovered.',
+  '确认注销': 'Delete account',
+  '账号已注销': 'Account deleted',
 
   // 帮助与反馈
   '在线客服': 'Online support',

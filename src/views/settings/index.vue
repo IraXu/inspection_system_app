@@ -47,6 +47,23 @@
           <circle cx="12" cy="10.3" r="1.5" fill="#3d43f2" />
           <path d="M12 11.8v3.1" fill="none" stroke="#3d43f2" stroke-width="1.9" stroke-linecap="round" />
         </symbol>
+        <symbol id="pi-user-x" viewBox="0 0 24 24">
+          <circle cx="10" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2" />
+          <path
+            d="M3.8 20c0-3.4 2.8-5.6 6.2-5.6 1.5 0 2.9.4 4 1.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="m16.2 15.2 4.6 4.6M20.8 15.2l-4.6 4.6"
+            fill="none"
+            stroke="#e5372b"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </symbol>
       </defs>
     </svg>
 
@@ -69,6 +86,13 @@
           <svg class="ui-icon menu-icon" viewBox="0 0 24 24"><use :href="`#${item.icon}`" /></svg>
           <span class="menu-title">{{ item.title }}</span>
           <span v-if="item.id === 'language'" class="menu-value">{{ currentLanguageLabel }}</span>
+          <t-icon name="chevron-right" class="menu-arrow" />
+        </button>
+        <button type="button" class="menu-item menu-item--danger" @click="router.push('/settings/delete-account')">
+          <svg class="ui-icon menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#pi-user-x" />
+          </svg>
+          <span class="menu-title">注销账号</span>
           <t-icon name="chevron-right" class="menu-arrow" />
         </button>
       </div>
@@ -282,6 +306,16 @@ const confirmLogout = () => {
 
 .menu-item:active {
   opacity: 0.6;
+}
+
+.menu-item--danger {
+  border-top: 1px solid rgba(28, 29, 34, 0.06);
+}
+
+.menu-item--danger .menu-title,
+.menu-item--danger .menu-icon,
+.menu-item--danger .menu-arrow {
+  color: #e5372b;
 }
 
 .menu-icon {

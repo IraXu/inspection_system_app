@@ -111,9 +111,9 @@
                 <strong class="is-accent">{{ cloudPlan.remainingDays }} 天</strong>
               </div>
             </div>
-            <button v-else type="button" class="open-plan-btn" @click="goCloudPlan">
-              去开通套餐
-            </button>
+            <p v-else class="plan-hint">
+              云存储套餐由企业统一开通，如需开通请联系企业管理员。
+            </p>
           </template>
 
           <template v-else>
@@ -308,10 +308,6 @@ const qualityLabel = computed(
 
 const goBack = () => {
   router.back()
-}
-
-const goCloudPlan = () => {
-  router.push(`/cloud-plan/${deviceId.value}`)
 }
 
 const openScheduleSheet = () => {
@@ -629,22 +625,14 @@ const confirmFormat = () => {
   color: #4a5cff;
 }
 
-.open-plan-btn {
-  width: 100%;
-  height: 46px;
-  margin-top: 16px;
-  border: 0;
-  border-radius: 23px;
-  background: linear-gradient(135deg, #5b5ef7 0%, #3d43f2 100%);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: inherit;
-  box-shadow: 0 10px 22px rgba(61, 67, 242, 0.22);
-}
-
-.open-plan-btn:active {
-  filter: brightness(0.94);
+.plan-hint {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f7f7fa;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #9a9ba3;
 }
 
 .panel-row {

@@ -84,6 +84,12 @@ const routes = [
     meta: { title: '设置' }
   },
   {
+    path: '/settings/delete-account',
+    name: 'delete-account',
+    component: () => import('../views/delete-account/index.vue'),
+    meta: { title: '注销账号' }
+  },
+  {
     path: '/help',
     name: 'help',
     component: () => import('../views/help/index.vue'),
@@ -154,12 +160,6 @@ const routes = [
     name: 'detection-types',
     component: () => import('../views/detection-types/index.vue'),
     meta: { title: '侦测类型' }
-  },
-  {
-    path: '/cloud-plan/:id',
-    name: 'cloud-plan',
-    component: () => import('../views/cloud-plan/index.vue'),
-    meta: { title: '云存储套餐' }
   },
   {
     path: '/video-playback/:id',

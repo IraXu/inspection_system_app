@@ -34,8 +34,8 @@ export default {
     'You must safeguard your account, password and SMS verification codes and not disclose them to others. Verification codes are valid only for the current verification; be alert if anyone asks for your code for any reason. If you notice abnormal sign-ins, password leaks or other security risks, change your password immediately and notify us through customer support.',
   '因你保管不善、主动出借或将账号交由他人使用造成的损失，由你自行承担；因我们的过错导致账号安全的，我们将依法承担相应责任。':
     'You bear losses caused by poor safekeeping, voluntarily lending your account or allowing others to use it. We bear corresponding liability for account security issues caused by our fault as required by law.',
-  '你可以通过应用内「我的—帮助与反馈」联系客服申请注销账号。注销前，请自行备份巡检记录、图片、录像等数据；注销完成后，我们将依照《鹤梦云视觉物联隐私政策》处理相关个人信息。':
-    'You may apply to delete your account through Me > Help & Feedback. Before deletion, back up inspection records, images and recordings; after deletion, we will handle personal information in accordance with the GrusHome IoT Privacy Policy.',
+  '你可以在应用内「我的—设置—注销账号」自助注销账号。注销前，请自行备份巡检记录、图片、录像等数据；注销完成后，我们将依照《鹤梦云视觉物联隐私政策》处理相关个人信息。':
+    'You can delete your account in the App via Me > Settings > Delete account. Before deletion, back up inspection records, images and recordings; after deletion, we will handle personal information in accordance with the GrusHome IoT Privacy Policy.',
   '三、用户个人信息保护': '3. Protection of personal information',
   '我们重视你的个人信息保护，并依照《中华人民共和国个人信息保护法》等法律法规及《鹤梦云视觉物联隐私政策》处理你的个人信息。《鹤梦云视觉物联隐私政策》是本协议不可分割的组成部分，请你一并阅读。':
     'We value the protection of your personal information and process it in accordance with the Personal Information Protection Law of the PRC, other applicable laws and the GrusHome IoT Privacy Policy, which is an integral part of this Agreement. Please read it as well.',
@@ -91,8 +91,8 @@ export default {
   '因你的违规行为导致我们被第三方索赔、受到行政处罚或遭受其他损失的，你应承担相应的赔偿责任。':
     'If your violation causes third-party claims, administrative penalties or other losses to us, you must compensate accordingly.',
   '七、服务的变更、中断与终止': '7. Changes, interruption and termination of services',
-  '你可以随时停止使用本应用，并通过应用内「我的—帮助与反馈」联系客服申请注销账号。账号注销后，你将无法继续登录和使用相关服务。':
-    'You may stop using the App at any time and apply to delete your account through Me > Help & Feedback. After deletion, you will no longer be able to sign in or use the related services.',
+  '你可以随时停止使用本应用，并通过应用内「我的—设置—注销账号」自助注销账号。账号注销后，你将无法继续登录和使用相关服务。':
+    'You may stop using the App at any time and delete your account in the App via Me > Settings > Delete account. After deletion, you will no longer be able to sign in or use the related services.',
   '因业务调整、系统维护、设备升级、不可抗力或第三方服务异常等原因，我们可能变更、中断或终止部分或全部服务，并将尽可能提前通过应用内公告、消息等方式通知你。':
     'Due to business adjustments, system maintenance, device upgrades, force majeure or third-party service failures, we may change, interrupt or terminate some or all services and will notify you in advance through in-app announcements or messages where possible.',
   '服务终止后，除法律法规另有规定或双方另有约定外，我们有权删除或匿名化处理相关数据。云存储等付费服务终止后的数据处理，按照《鹤梦云视觉物联增值服务协议》执行。':
@@ -354,8 +354,8 @@ export default {
     'Auto-renewal means that, after you enable it at purchase, a third-party payment channel automatically deducts the agreed amount before expiry and renews the same plan.',
   '开通自动续费前，你需要绑定微信支付、支付宝等第三方支付账户，并授权我们在套餐到期前发起扣款。扣款时间一般为套餐到期前 24 小时；扣款成功后服务期限自动顺延，扣款失败时我们可能再次尝试，并通过短信或应用内消息提示你。':
     'Before enabling auto-renewal, you must bind a third-party payment account such as WeChat Pay or Alipay and authorize us to initiate deduction before expiry. Deduction usually occurs 24 hours before expiry; on success the service period extends automatically, and on failure we may retry and notify you by SMS or in-app message.',
-  '你可以在应用内「云存储套餐」或第三方支付平台的自动扣款管理中关闭自动续费。关闭后，当前套餐周期内的服务继续有效，已扣费用不予退还；自下一周期起不再自动扣款。':
-    'You may disable auto-renewal in Cloud storage plans in the App or in the auto-debit settings of the third-party payment platform. After disabling, service remains valid for the current period, paid fees are non-refundable, and no further deductions occur from the next period.',
+  '你可以联系企业管理员或通过第三方支付平台的自动扣款管理关闭自动续费。关闭后，当前套餐周期内的服务继续有效，已扣费用不予退还；自下一周期起不再自动扣款。':
+    'You may disable auto-renewal by contacting your company administrator or through the auto-debit settings of the third-party payment platform. After disabling, service remains valid for the current period, paid fees are non-refundable, and no further deductions occur from the next period.',
   '我们可能根据运营情况调整自动续费的价格或规则，调整前会以显著方式提示你；你不同意调整的，可以在生效前关闭自动续费。':
     'We may adjust auto-renewal prices or rules based on operations and will give prominent notice before adjustment; if you disagree, you may disable auto-renewal before it takes effect.',
   '因你绑定的支付账户余额不足、账户异常、协议解约等原因导致扣款失败的，服务可能在当前周期届满后中止，由此产生的不便由你自行承担。':

@@ -26,13 +26,9 @@ export default {
   '设备 License': 'Device license',
   '查看设备详情': 'View device details',
 
-  // 云存储套餐
-  '云存储套餐': 'Cloud storage plans',
-  '待定': 'Pending',
-  '套餐购买页设计中': 'Plan purchase page in design',
-  '云存储套餐的展示与购买流程尚未确定，页面方案确认后会在这里补充。':
-    'The cloud storage plan display and purchase flow are not finalized yet. This page will be completed once the design is confirmed.',
-  '返回存储设置': 'Back to storage settings',
+  // 云存储套餐开通提示
+  '云存储套餐由企业统一开通，如需开通请联系企业管理员。':
+    'Cloud storage plans are activated by your company. Contact your company administrator to enable them.',
 
   // 存储设置
   '录制时间': 'Recording schedule',

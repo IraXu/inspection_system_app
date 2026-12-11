@@ -1,0 +1,1 @@
+import{L as a}from"./LegalPage-C559vMGU.js";import{H as s,j as t,X as e,J as r,I as c}from"./index-BV2SzRkF.js";const _={__name:"index",setup(o){return(n,i)=>(s(),t(a,{title:"隐私政策",lead:e(c),sections:e(r)},null,8,["lead","sections"]))}};export{_ as default};
